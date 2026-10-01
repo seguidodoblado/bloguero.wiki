@@ -22,7 +22,8 @@ on your machine with your own credentials.
 - **Scheduled publication**: pick a date and time; Blogger publishes the entry itself once it arrives.
 - **Local cache and offline work**, with conflict detection if the entry changed elsewhere.
 - **Status filters** (published / drafts / scheduled) and a blog selector if you have more than one.
-- **Interface in Spanish and English**, with the translation workflow documented to add more languages.
+- **Interface in Spanish and English**, with the translation workflow documented to add more languages,
+  and **configurable language and theme (light/dark)** from Preferences.
 
 ---
 

@@ -24,7 +24,8 @@ cuenta compartida, todo ocurre en tu equipo con tus propias credenciales.
   momento.
 - **Caché local y trabajo sin conexión**, con detección de conflictos si la entrada cambió en otro sitio.
 - **Filtros de estado** (publicadas / borradores / programadas) y selector de blog si tienes varios.
-- **Interfaz en español e inglés**, con el flujo de traducción documentado para añadir más idiomas.
+- **Interfaz en español e inglés**, con el flujo de traducción documentado para añadir más idiomas, e
+  **idioma y tema (claro/oscuro) configurables** desde Preferencias.
 
 ---
 

@@ -3,7 +3,16 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.0 (sin publicar todavía)
+## Versión actual: 0.1.1 (2026-10-01)
+
+Corrige dos problemas detectados tras publicar la 0.1.0:
+
+- El botón "Aplicar y reiniciar" de Preferencias no reiniciaba la app instalada (se cerraba y había que
+  volver a abrirla a mano); el idioma y el tema elegidos sí quedaban guardados correctamente.
+- El interruptor de "Programar publicación" apenas se distinguía en tema oscuro (Mint-Y-Dark); pasa de
+  casilla a interruptor.
+
+## 0.1.0 (2026-10-01)
 
 Primera versión funcional, con los seis hitos del blueprint original completados:
 
@@ -19,6 +28,8 @@ Primera versión funcional, con los seis hitos del blueprint original completado
   sitio, y manejo correcto de errores de red sin crashear.
 - **Internacionalización**: interfaz completa en español e inglés vía `gettext`, con flujo de extracción
   y compilación de traducciones documentado y reutilizable en otros proyectos.
+- **Preferencias de idioma y tema**: selector Sistema/Español/English y Sistema/Claro/Oscuro, aplicados
+  reiniciando la app.
 - **Empaquetado**: `.deb` con dependencias resueltas vía `apt` (sin `pip` ni entorno virtual en tiempo de
   ejecución).
 

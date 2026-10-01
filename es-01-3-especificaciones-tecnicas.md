@@ -68,4 +68,19 @@ momento.
 son el texto en español); el catálogo de traducción (`po/en.po`) solo hace falta para el resto de
 idiomas. Ver [Instalación y configuración](es-01-4-instalacion-configuracion) para cómo compilarlo.
 
+## Preferencias (idioma y tema)
+
+`settings.py` lee y escribe `~/.config/bloguero/settings.json` (idioma e `dark_mode`, ambos `None` por
+defecto = seguir al sistema). Al arrancar, `app.py` aplica el idioma guardado fijando la variable de
+entorno `LANGUAGE` antes de `i18n.install()`, y el tema guardado con `Gtk.Settings` antes de construir la
+ventana; `theme.py` deriva el nombre del tema GTK claro/oscuro preservando el acento del usuario (p. ej.
+`Mint-Y-Orange` ↔ `Mint-Y-Dark-Orange`). Como toda la interfaz usa iconos simbólicos, no hace falta
+sustituir iconos de color por su equivalente en oscuro.
+
+Ambos ajustes requieren reiniciar la aplicación para aplicarse del todo. El botón "Aplicar y reiniciar"
+de `ui/preferences.py` lanza un proceso nuevo de verdad (desde `/proc/self/exe`, no `sys.executable`: el
+lanzador instalado hace `exec -a bloguero python3 ...`, que renombra `argv[0]` y engañaría a
+`sys.executable`) y cierra el actual con `Gtk.Application.quit()`, en vez de un exec-in-place — así se
+evita que el proceso reaparecido se vea a sí mismo como una instancia secundaria de la app ya registrada.
+
 Ver también: [Estructura de archivos](es-01-6-estructura-archivos), [Glosario](es-01-8-glosario).

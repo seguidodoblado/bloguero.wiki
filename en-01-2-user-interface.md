@@ -9,7 +9,12 @@ with an error message.
 
 ## Main window
 
-Split into two panes:
+The header shows the app name and, on the right, a gear-icon button that opens **Preferences**: a
+Language selector (System/Español/English) and a Theme selector (System/Light/Dark), which follow the
+system's by default. Changes are saved to `~/.config/bloguero/settings.json` and applied by restarting
+the app.
+
+Below that, the window is split into two panes:
 
 ### Left pane
 
@@ -21,7 +26,7 @@ Split into two panes:
 ### Right pane (editor)
 
 - **Title** and **Labels** (comma-separated).
-- **Schedule publication**: checkbox + date/time picker (popover calendar). When active, the "Publish"
+- **Schedule publication**: switch + date/time picker (popover calendar). When active, the "Publish"
   button is relabeled "Schedule".
 - **Body**, with a rich-formatting toolbar right above the text area:
 

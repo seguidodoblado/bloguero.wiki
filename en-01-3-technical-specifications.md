@@ -67,4 +67,19 @@ date arrives — it doesn't require Bloguero (or the computer) to be running at 
 themselves are the Spanish text); a translation catalog (`po/en.po`) is only needed for other languages.
 See [Installation & Setup](en-01-4-installation-and-setup) for how to compile it.
 
+## Preferences (language and theme)
+
+`settings.py` reads and writes `~/.config/bloguero/settings.json` (language and `dark_mode`, both `None`
+by default = follow the system). On startup, `app.py` applies the saved language by setting the
+`LANGUAGE` environment variable before `i18n.install()`, and the saved theme via `Gtk.Settings` before
+building the window; `theme.py` derives the light/dark GTK theme name while preserving the user's accent
+(e.g. `Mint-Y-Orange` ↔ `Mint-Y-Dark-Orange`). Since the whole interface uses symbolic icons, there's no
+need to swap color icons for a dark-mode equivalent.
+
+Both settings need the app restarted to fully apply. The "Apply and restart" button in
+`ui/preferences.py` spawns a genuinely new process (from `/proc/self/exe`, not `sys.executable`: the
+installed launcher does `exec -a bloguero python3 ...`, which renames `argv[0]` and would fool
+`sys.executable`) and quits the current one with `Gtk.Application.quit()`, instead of an exec-in-place —
+that avoids the relaunched process seeing itself as a secondary instance of the already-registered app.
+
 See also: [File Structure](en-01-6-file-structure), [Glossary](en-01-8-glossary).

@@ -4,6 +4,7 @@
 
 - **OAuth credentials** (desktop client downloaded from Google Cloud): `~/.config/bloguero/client_secret.json`.
 - **Refresh token**: libsecret (Secret Service), via `keyring` — never stored in plaintext on disk.
+- **Preferences** (language and theme): `~/.config/bloguero/settings.json`.
 - **Cache**: `~/.cache/bloguero/bloguero.db` (SQLite; blogs, entries, `dirty` state).
 
 ## Source code (repository)
@@ -17,6 +18,8 @@ src/bloguero/
 ├── models.py              # Blog, Post
 ├── store.py                # SQLite cache (blogs, posts, dirty, mark_dirty)
 ├── convert.py               # HTML -> Markdown (only for the readable diff in the conflict dialog)
+├── settings.py               # Reads/writes ~/.config/bloguero/settings.json (language, theme)
+├── theme.py                   # Derives the light/dark GTK theme name, preserving the accent
 ├── assets/
 │   └── bloguero.svg          # App icon, also used as the empty-body placeholder
 ├── i18n/
@@ -27,6 +30,7 @@ src/bloguero/
     ├── post_list.py              # Blog selector, status filters, entry list
     ├── editor.py                  # Title, labels, scheduling, action buttons
     ├── rich_text.py                # RichTextEditor: WYSIWYG editor (TextTag <-> HTML)
+    ├── preferences.py               # Preferences window: language and theme, applied by restarting
     └── markdown_toolbar.py          # Markdown formatting toolbar (unused by the app; reference module
                                       # reusable in other projects, only depends on Gtk.TextView)
 ```

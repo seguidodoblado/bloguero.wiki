@@ -4,6 +4,7 @@
 
 - **Credenciales OAuth** (cliente de escritorio descargado de Google Cloud): `~/.config/bloguero/client_secret.json`.
 - **Refresh token**: libsecret (Secret Service), vía `keyring` — nunca en disco en claro.
+- **Preferencias** (idioma y tema): `~/.config/bloguero/settings.json`.
 - **Caché**: `~/.cache/bloguero/bloguero.db` (SQLite; blogs, entradas, estado `dirty`).
 
 ## Código fuente (repositorio)
@@ -17,6 +18,8 @@ src/bloguero/
 ├── models.py              # Blog, Post
 ├── store.py                # Caché SQLite (blogs, posts, dirty, mark_dirty)
 ├── convert.py               # HTML -> Markdown (solo para el diff legible del diálogo de conflictos)
+├── settings.py               # Lee/escribe ~/.config/bloguero/settings.json (idioma, tema)
+├── theme.py                   # Deriva el nombre de tema GTK claro/oscuro preservando el acento
 ├── assets/
 │   └── bloguero.svg          # Icono de la app, usado también como placeholder del cuerpo vacío
 ├── i18n/
@@ -27,6 +30,7 @@ src/bloguero/
     ├── post_list.py              # Selector de blog, filtros de estado, lista de entradas
     ├── editor.py                  # Título, etiquetas, programación, botones de acción
     ├── rich_text.py                # RichTextEditor: editor WYSIWYG (TextTag <-> HTML)
+    ├── preferences.py               # Ventana de Preferencias: idioma y tema, aplica reiniciando la app
     └── markdown_toolbar.py          # Barra de formato Markdown (sin usar en la app; módulo de referencia
                                       # reutilizable en otros proyectos, solo depende de Gtk.TextView)
 ```
