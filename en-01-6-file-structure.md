@@ -30,9 +30,7 @@ src/bloguero/
     ├── post_list.py              # Blog selector, status filters, entry list
     ├── editor.py                  # Title, labels, scheduling, action buttons
     ├── rich_text.py                # RichTextEditor: WYSIWYG editor (TextTag <-> HTML)
-    ├── preferences.py               # Preferences window: language and theme, applied by restarting
-    └── markdown_toolbar.py          # Markdown formatting toolbar (unused by the app; reference module
-                                      # reusable in other projects, only depends on Gtk.TextView)
+    └── preferences.py               # Preferences window: language and theme, applied by restarting
 ```
 
 ## Packaging
