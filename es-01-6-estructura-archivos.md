@@ -1,0 +1,44 @@
+# Estructura de archivos
+
+## Datos de usuario
+
+- **Credenciales OAuth** (cliente de escritorio descargado de Google Cloud): `~/.config/bloguero/client_secret.json`.
+- **Refresh token**: libsecret (Secret Service), vía `keyring` — nunca en disco en claro.
+- **Caché**: `~/.cache/bloguero/bloguero.db` (SQLite; blogs, entradas, estado `dirty`).
+
+## Código fuente (repositorio)
+
+```
+src/bloguero/
+├── __init__.py        # __version__
+├── app.py              # Aplicación GTK (Gtk.Application), punto de entrada
+├── auth.py              # OAuth de escritorio (loopback) + libsecret
+├── api.py                # BloggerClient: cliente de la Blogger API v3
+├── models.py              # Blog, Post
+├── store.py                # Caché SQLite (blogs, posts, dirty, mark_dirty)
+├── convert.py               # HTML -> Markdown (solo para el diff legible del diálogo de conflictos)
+├── assets/
+│   └── bloguero.svg          # Icono de la app, usado también como placeholder del cuerpo vacío
+├── i18n/
+│   └── __init__.py            # install() + _() (gettext, dominio "bloguero")
+└── ui/
+    ├── window.py               # MainWindow: login/carga/vista principal, lógica de guardado/conflictos
+    ├── login.py                 # Pantalla de login
+    ├── post_list.py              # Selector de blog, filtros de estado, lista de entradas
+    ├── editor.py                  # Título, etiquetas, programación, botones de acción
+    ├── rich_text.py                # RichTextEditor: editor WYSIWYG (TextTag <-> HTML)
+    └── markdown_toolbar.py          # Barra de formato Markdown (sin usar en la app; módulo de referencia
+                                      # reutilizable en otros proyectos, solo depende de Gtk.TextView)
+```
+
+## Empaquetado
+
+```
+build-deb.sh          # construye el .deb (comprueba que las versiones coincidan, compila i18n)
+debian/                # control, rules, changelog, postinst, .desktop, launcher
+i18n-extract.sh        # regenera po/bloguero.pot y actualiza po/*.po
+i18n-compile.sh        # compila po/*.po a src/bloguero/i18n/<idioma>/LC_MESSAGES/*.mo
+po/                     # po/bloguero.pot, po/en.po, po/README.md
+```
+
+Ver también: [Especificaciones técnicas](es-01-3-especificaciones-tecnicas).

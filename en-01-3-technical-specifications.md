@@ -1,0 +1,70 @@
+# Technical specifications
+
+## Authentication
+
+Desktop OAuth 2.0 (loopback flow: Google opens the system browser and receives the code on
+`http://localhost:<port>`), with the `https://www.googleapis.com/auth/blogger` scope. The refresh token
+is stored in libsecret via `keyring`, never in a plaintext file. If the saved token stops being valid
+(`invalid_grant`/`RefreshError`), it's deleted automatically and the app returns to the login screen.
+
+While the OAuth consent screen is in *Testing* mode in Google Cloud, the refresh token expires after 7
+days regardless of how the app is used — that's a Google limitation, not Bloguero's.
+
+## Blogger API (v3) client
+
+`BloggerClient` (`api.py`) wraps `google-api-python-client`:
+
+- `list_my_blogs()` — `blogs().listByUser(userId="self")`.
+- `list_posts(blog_id, statuses)` — `posts().list()`, paginated, with `fetchBodies=True` to bring back
+  each entry's full HTML in the listing.
+- `get_post(blog_id, post_id)` — `posts().get(..., view="AUTHOR")`; `view=AUTHOR` is required to read
+  drafts and scheduled entries by ID (without it, the API returns 404 for anything not published).
+- `create_post` / `update_post` / `publish_post` (accepts `publish_date` to schedule) / `revert_post` /
+  `delete_post`.
+- Automatic retries with increasing backoff (up to 3 attempts) on 429 and 5xx errors.
+
+## Rich text editor (WYSIWYG)
+
+`RichTextEditor` (`ui/rich_text.py`) is a `Gtk.TextView` with formatting applied via `Gtk.TextTag` — no
+external HTML engine or WebKit involved. It serializes both ways:
+
+- **To HTML** (`buffer_to_html`): walks the buffer line by line, detects block-level tags (heading,
+  quote, list) and, within each line, the inline-tagged runs (bold, italic, underline, strikethrough,
+  code, link, color), emitting the corresponding nested HTML.
+- **From HTML** (`html_to_buffer`): a standard-library `HTMLParser` walks the tags (`<strong>`, `<em>`,
+  `<u>`, `<s>`, `<code>`, `<a href>`, `<span style="color:...">`, `<h1>`/`<h2>`, `<blockquote>`,
+  `<ul>`/`<ol>`/`<li>`) and applies the matching `Gtk.TextTag`s while inserting the text. Purely
+  structural whitespace between tags (indentation from "pretty" HTML) is ignored so it doesn't insert
+  spurious line breaks.
+
+The HTML going in and out of this editor is exactly what the Blogger API expects and returns: there's no
+Markdown anywhere in the save flow.
+
+## Local cache and offline work
+
+SQLite (`store.py`), `blogs` and `posts` tables (columns: `id`, `blog_id`, `title`, `labels`, `status`,
+`html`, `updated`, `dirty`). Behavior:
+
+- The list is painted instantly from the cache on startup, and refreshed in the background against the
+  API.
+- Every change in the editor (title, labels or body) of an already-existing entry marks `dirty=1` and
+  persists the content to the local cache right away, without waiting for a "Save" click.
+- If the background refresh brings back a newer server version for an entry marked `dirty`, the local
+  changes are kept instead of being overwritten.
+- Before saving an existing entry, the `updated` timestamp you had when you opened it is compared against
+  the current one on the server; if they differ, a dialog warns you and lets you choose which version to
+  keep.
+
+## Scheduled publication
+
+There's no separate "schedule" endpoint: `posts().publish()` is called with the `publishDate` parameter
+set in the future, and Blogger puts the entry in `SCHEDULED` status and publishes it itself once that
+date arrives — it doesn't require Bloguero (or the computer) to be running at that moment.
+
+## Internationalization (i18n)
+
+`gettext`, domain `bloguero`. The source code uses Spanish as the source language (the `msgid`s
+themselves are the Spanish text); a translation catalog (`po/en.po`) is only needed for other languages.
+See [Installation & Setup](en-01-4-installation-and-setup) for how to compile it.
+
+See also: [File Structure](en-01-6-file-structure), [Glossary](en-01-8-glossary).

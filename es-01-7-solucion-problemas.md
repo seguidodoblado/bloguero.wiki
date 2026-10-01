@@ -1,0 +1,59 @@
+# Solución de problemas
+
+## «Falta el cliente OAuth de escritorio en ~/.config/bloguero/client_secret.json»
+
+No has creado (o no has colocado) el cliente OAuth de escritorio. Sigue los pasos de
+[Instalación y configuración](es-01-4-instalacion-configuracion) para crearlo en Google Cloud Console y
+guardarlo en esa ruta exacta.
+
+## «El token guardado ya no es válido, inicia sesión de nuevo»
+
+El refresh token dejó de funcionar. Las causas más comunes:
+
+- El proyecto de Google Cloud está en modo *Testing* y han pasado más de 7 días desde el último login
+  (limitación de Google, no de Bloguero). Publica la app en modo Producción para evitarlo (ver
+  [Instalación y configuración](es-01-4-instalacion-configuracion)).
+- Revocaste el acceso manualmente desde tu cuenta de Google.
+
+En cualquier caso, Bloguero borra el token inválido solo y vuelve a la pantalla de login: pulsa
+**Conectar con Google** de nuevo.
+
+## Aviso de "Google no ha verificado esta app"
+
+Es el aviso normal mientras el consentimiento OAuth esté en modo *Testing* con una app de uso personal.
+Pulsa **Avanzado** → **Ir a Bloguero (no seguro)** para continuar. No hace falta pasar por la
+verificación completa de Google para uso personal.
+
+## Sin conexión y sin datos locales guardados
+
+Aparece si nunca has iniciado sesión con éxito en este equipo (no hay nada en la caché todavía) y
+además no hay red en este momento. Conéctate a Internet y pulsa **Conectar con Google**.
+
+## El icono no aparece tras actualizar una instalación anterior
+
+Reinstala el paquete para forzar el refresco de la caché de iconos:
+
+```bash
+sudo apt install --reinstall ./bloguero_<versión>_all.deb
+```
+
+## «GTK 4/PyGObject no está instalado» (al ejecutar desde el código fuente)
+
+```bash
+sudo apt install python3-gi gir1.2-gtk-4.0
+```
+
+## La vista no refleja un cambio reciente en Blogger
+
+La lista se refresca en segundo plano al cambiar de blog o de filtro, y tras cualquier acción de
+guardado. Si editaste la misma entrada desde otro sitio, al intentar guardar aquí aparecerá el diálogo de
+conflicto (ver [Guía de uso](es-01-5-guia-uso)) en vez de sobrescribir en silencio.
+
+## Otras limitaciones conocidas
+
+- No se pueden subir imágenes: la API de Blogger no ofrece ningún endpoint para ello.
+- No hay gestión de comentarios ni de páginas estáticas de Blogger.
+- El enlace del editor enriquecido pide la URL en un cuadro aparte; no hay autocompletado ni validación
+  de que la URL exista.
+
+Ver también: [Especificaciones técnicas](es-01-3-especificaciones-tecnicas), [Glosario](es-01-8-glosario).

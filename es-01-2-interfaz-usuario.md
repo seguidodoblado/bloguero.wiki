@@ -1,0 +1,51 @@
+# Interfaz de usuario
+
+## Pantalla de login
+
+Una única pantalla centrada con el nombre de la aplicación y un botón **Conectar con Google**. Si ya
+hay un token guardado de una sesión anterior, Bloguero se salta esta pantalla y conecta solo en segundo
+plano (con una pantalla de carga breve mientras tanto); si el token falló o no hay ninguno, vuelve aquí
+con un mensaje de error.
+
+## Ventana principal
+
+Dividida en dos paneles:
+
+### Panel izquierdo
+
+- **Selector de blog**: desplegable con todos los blogs de tu cuenta de Google.
+- **Filtros de estado**: tres botones (Publicadas / Borradores / Programadas), activos por defecto, que
+  filtran la lista sin volver a pedir nada al servidor.
+- **Lista de entradas** del blog y los estados seleccionados.
+
+### Panel derecho (editor)
+
+- **Título** y **Etiquetas** (separadas por comas).
+- **Programar publicación**: casilla + selector de fecha y hora (calendario emergente). Si está activa,
+  el botón «Publicar» pasa a llamarse «Programar».
+- **Cuerpo**, con una barra de formato enriquecido justo encima del área de texto:
+
+  | Botón | Acción |
+  |---|---|
+  | Negrita / Cursiva / Subrayado / Tachado | Aplica el formato al texto seleccionado |
+  | H | Alterna el título de la línea entre H1, H2 y texto normal |
+  | Lista con viñetas / Lista numerada | Convierte las líneas seleccionadas en lista |
+  | Cita | Aplica sangría de cita a las líneas seleccionadas |
+  | `<>` | Marca el texto seleccionado como código |
+  | Enlace | Abre un cuadro para la URL y la aplica al texto seleccionado |
+  | Color de texto | Abre el selector de color del sistema |
+
+  Mientras no hay ninguna entrada seleccionada ni texto escrito, el cuerpo muestra el icono de la
+  aplicación centrado, a modo de estado vacío.
+
+- **Botones de acción**: *Nueva entrada*, *Guardar borrador*, *Publicar* (o *Programar*, *Volver a
+  borrador* si la entrada ya está publicada o programada) y *Borrar* (pide confirmación siempre).
+
+## Aviso de sin conexión
+
+Si no hay red (o el inicio de sesión falla por un problema de conexión), aparece una franja encima de la
+lista avisando de que se están mostrando datos guardados localmente. La aplicación sigue siendo
+utilizable: puedes seguir viendo y editando entradas en caché, aunque guardar en Blogger requiere
+conexión.
+
+Ver también: [Guía de uso](es-01-5-guia-uso).

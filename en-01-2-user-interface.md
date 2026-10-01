@@ -1,0 +1,50 @@
+# User interface
+
+## Login screen
+
+A single centered screen with the app name and a **Connect with Google** button. If there's already a
+saved token from a previous session, Bloguero skips this screen and connects silently in the background
+(with a brief loading screen in the meantime); if the token failed or there's none, it comes back here
+with an error message.
+
+## Main window
+
+Split into two panes:
+
+### Left pane
+
+- **Blog selector**: a dropdown with every blog in your Google account.
+- **Status filters**: three buttons (Published / Drafts / Scheduled), on by default, that filter the
+  list without asking the server for anything new.
+- **Entry list** for the selected blog and statuses.
+
+### Right pane (editor)
+
+- **Title** and **Labels** (comma-separated).
+- **Schedule publication**: checkbox + date/time picker (popover calendar). When active, the "Publish"
+  button is relabeled "Schedule".
+- **Body**, with a rich-formatting toolbar right above the text area:
+
+  | Button | Action |
+  |---|---|
+  | Bold / Italic / Underline / Strikethrough | Applies the format to the selected text |
+  | H | Cycles the current line's heading between H1, H2 and normal text |
+  | Bulleted list / Numbered list | Turns the selected lines into a list |
+  | Quote | Applies quote indentation to the selected lines |
+  | `<>` | Marks the selected text as code |
+  | Link | Opens a box for the URL and applies it to the selected text |
+  | Text color | Opens the system's color picker |
+
+  While no entry is selected and no text has been typed, the body shows the app's icon centered, as an
+  empty-state placeholder.
+
+- **Action buttons**: *New entry*, *Save draft*, *Publish* (or *Schedule*, *Revert to draft* if the entry
+  is already published or scheduled) and *Delete* (always asks for confirmation).
+
+## Offline banner
+
+If there's no network (or sign-in fails because of a connectivity issue), a banner appears above the list
+warning that it's showing locally saved data. The app stays usable: you can keep viewing and editing
+cached entries, although saving to Blogger requires a connection.
+
+See also: [Usage Guide](en-01-5-usage-guide).

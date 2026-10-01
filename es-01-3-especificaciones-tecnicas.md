@@ -1,0 +1,71 @@
+# Especificaciones técnicas
+
+## Autenticación
+
+OAuth 2.0 de escritorio (flujo *loopback*: Google abre el navegador del sistema y recibe el código en
+`http://localhost:<puerto>`), con el scope `https://www.googleapis.com/auth/blogger`. El refresh token se
+guarda en libsecret a través de `keyring`, nunca en un archivo en claro. Si el token guardado deja de ser
+válido (`invalid_grant`/`RefreshError`), se borra automáticamente y la aplicación vuelve a la pantalla de
+login.
+
+Mientras el consentimiento OAuth esté en modo *Testing* en Google Cloud, el refresh token caduca a los 7
+días, sea cual sea el uso que se le dé a la aplicación — es una limitación de Google, no de Bloguero.
+
+## Cliente de la API de Blogger (v3)
+
+`BloggerClient` (`api.py`) envuelve `google-api-python-client`:
+
+- `list_my_blogs()` — `blogs().listByUser(userId="self")`.
+- `list_posts(blog_id, statuses)` — `posts().list()`, paginado, con `fetchBodies=True` para traer el HTML
+  completo de cada entrada en el listado.
+- `get_post(blog_id, post_id)` — `posts().get(..., view="AUTHOR")`; el `view=AUTHOR` es necesario para
+  poder leer borradores y entradas programadas por su ID (sin él, la API devuelve 404 para cualquier cosa
+  que no esté publicada).
+- `create_post` / `update_post` / `publish_post` (admite `publish_date` para programar) / `revert_post` /
+  `delete_post`.
+- Reintentos automáticos con espera creciente (hasta 3 intentos) ante errores 429 y 5xx.
+
+## Editor enriquecido (WYSIWYG)
+
+`RichTextEditor` (`ui/rich_text.py`) es un `Gtk.TextView` con formato aplicado mediante `Gtk.TextTag` —
+sin motor HTML externo ni WebKit. Serializa en ambas direcciones:
+
+- **A HTML** (`buffer_to_html`): recorre el buffer línea a línea, detecta las etiquetas de bloque
+  (título, cita, lista) y, dentro de cada línea, los tramos con etiquetas en línea (negrita, cursiva,
+  subrayado, tachado, código, enlace, color), generando el HTML anidado correspondiente.
+- **Desde HTML** (`html_to_buffer`): un `HTMLParser` de la biblioteca estándar recorre las etiquetas
+  (`<strong>`, `<em>`, `<u>`, `<s>`, `<code>`, `<a href>`, `<span style="color:...">`, `<h1>`/`<h2>`,
+  `<blockquote>`, `<ul>`/`<ol>`/`<li>`) y va aplicando los `Gtk.TextTag` correspondientes mientras inserta
+  el texto. El espacio en blanco puramente estructural entre etiquetas (indentado de un HTML
+  "bonito") se ignora para no insertar saltos de línea falsos.
+
+El HTML que entra y sale de este editor es exactamente el que espera y devuelve la API de Blogger: no hay
+Markdown de por medio en ningún punto del flujo de guardado.
+
+## Caché local y trabajo sin conexión
+
+SQLite (`store.py`), tablas `blogs` y `posts` (columnas: `id`, `blog_id`, `title`, `labels`, `status`,
+`html`, `updated`, `dirty`). Comportamiento:
+
+- La lista se pinta al instante desde la caché al arrancar, y se refresca en segundo plano contra la API.
+- Cada cambio en el editor (título, etiquetas o cuerpo) de una entrada ya existente marca `dirty=1` y
+  persiste el contenido en la caché local al momento, sin esperar a pulsar «Guardar».
+- Si el refresco en segundo plano trae una versión más reciente del servidor para una entrada marcada
+  `dirty`, se conservan los cambios locales en vez de sobrescribirlos.
+- Antes de guardar una entrada existente, se compara la fecha `updated` que tenías cuando la abriste con
+  la actual en el servidor; si difieren, se avisa con un diálogo y se puede elegir qué versión conservar.
+
+## Programación de publicación
+
+No existe un endpoint separado para "programar": se llama a `posts().publish()` con el parámetro
+`publishDate` en el futuro, y Blogger pone la entrada en estado `SCHEDULED` y la publica automáticamente
+él mismo cuando llega esa fecha — no requiere que Bloguero (ni el ordenador) esté encendido en ese
+momento.
+
+## Internacionalización (i18n)
+
+`gettext`, dominio `bloguero`. El código fuente usa español como idioma de origen (los propios `msgid`
+son el texto en español); el catálogo de traducción (`po/en.po`) solo hace falta para el resto de
+idiomas. Ver [Instalación y configuración](es-01-4-instalacion-configuracion) para cómo compilarlo.
+
+Ver también: [Estructura de archivos](es-01-6-estructura-archivos), [Glosario](es-01-8-glosario).
