@@ -88,8 +88,12 @@ that avoids the relaunched process seeing itself as a secondary instance of the 
 two-entry `Gio.Menu` that triggers actions of the `win` group: `preferences` (opens `ui/preferences.py`)
 and `about`. The `about` action presents a standard `Gtk.AboutDialog` with the name, the version
 (`__version__`), the theme logo (`bloguero`), the description, the repository link, the authorship and the
-copyright. The license is passed as `Gtk.License.CUSTOM` with a short GPL-3 text pointing to the `LICENSE`
-file and to gnu.org, and `wrap_license=True`: that is what makes GTK show the *License* view. The strings go
-through `_()` and are translated in `po/en.po`.
+copyright. The license uses the predefined type `Gtk.License.GPL_3_0` (GPL-3.0 or later, the same one
+`pyproject.toml` declares), with no custom text: GTK shows its standard notice with a link to the full
+text. The authorship is passed as `"Name <e-mail>"` and GTK turns the e-mail into a link. The translator
+credits use `translator_credits=_("translator-credits")`: it is one more catalog string, and each
+`po/<language>.po` puts its translators in its `msgstr`, one per line (separated by `\n`) with an
+optional `<e-mail>`. If a language does not translate it (Spanish, the source language, has no catalog),
+GTK hides the section. The strings go through `_()` and are translated in `po/en.po`.
 
 See also: [File Structure](en-01-6-file-structure), [Glossary](en-01-8-glossary).

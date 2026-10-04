@@ -15,9 +15,10 @@ tres líneas) con dos entradas:
 - **Preferencias**: un selector de Idioma (Sistema/Español/English) y otro de Tema (Sistema/Claro/Oscuro),
   que siguen el del sistema por defecto. Los cambios se guardan en `~/.config/bloguero/settings.json` y se
   aplican reiniciando la aplicación.
-- **Acerca de Bloguero**: la ventana «Acerca de» estándar de GNOME, con tres vistas: *Acerca de* (logotipo,
-  versión, descripción y enlace a la página del proyecto), *Créditos* (autoría y copyright) y *Licencia*
-  (GPL-3).
+- **Acerca de Bloguero**: la ventana «Acerca de» estándar de GNOME. En *Acerca de* aparecen el logotipo, la
+  versión, la descripción, el enlace al repositorio y el aviso estándar de licencia de GTK (GPL-3.0 o
+  posterior, con enlace al texto completo); en *Créditos*, la autoría (con el correo como enlace) y, con la
+  interfaz en inglés, quién tradujo la interfaz.
 
 Debajo, la ventana está dividida en dos paneles:
 

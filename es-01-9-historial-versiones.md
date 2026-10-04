@@ -3,7 +3,13 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.6 (2026-10-04)
+## Versión actual: 0.1.7 (2026-10-04)
+
+Ajusta la ventana «Acerca de»: usa la licencia GPL-3.0 o posterior estándar de GTK en lugar de un texto
+propio, la autoría incluye el correo como enlace y el enlace al proyecto muestra la dirección del
+repositorio. Con la interfaz en inglés se muestran además los créditos de traducción.
+
+## 0.1.6 (2026-10-04)
 
 Añade la ventana «Acerca de» estándar de GNOME, con tres vistas (Acerca de, Créditos y Licencia): versión,
 autoría, enlace al proyecto y licencia GPL-3. Se abre desde un nuevo menú en la cabecera, que también

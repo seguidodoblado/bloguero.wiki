@@ -89,8 +89,12 @@ evita que el proceso reaparecido se vea a sí mismo como una instancia secundari
 un `Gio.Menu` de dos entradas que activan acciones del grupo `win`: `preferences` (abre
 `ui/preferences.py`) y `about`. La acción `about` presenta un `Gtk.AboutDialog` estándar con el nombre, la
 versión (`__version__`), el logotipo del tema (`bloguero`), la descripción, el enlace al repositorio, la
-autoría y el copyright. La licencia se pasa como `Gtk.License.CUSTOM` con un texto breve de GPL-3 que apunta
-al fichero `LICENSE` y a gnu.org, y `wrap_license=True`: así GTK muestra la vista *Licencia*. Los textos
-pasan por `_()` y están traducidos en `po/en.po`.
+autoría y el copyright. La licencia usa el tipo predefinido `Gtk.License.GPL_3_0` (GPL-3.0 o posterior, la misma que declara
+`pyproject.toml`), sin texto propio: GTK muestra su aviso estándar con un enlace al texto completo. La
+autoría se pasa como `"Nombre <correo>"` y GTK convierte el correo en un enlace. Los créditos de traducción
+usan `translator_credits=_("translator-credits")`: es una cadena más del catálogo, y cada `po/<idioma>.po`
+pone en su `msgstr` a sus traductores, uno por línea (separados por `\n`) y con `<correo>` opcional. Si un
+idioma no la traduce (el español, que es el idioma de origen y no tiene catálogo), GTK oculta la sección.
+Los textos pasan por `_()` y están traducidos en `po/en.po`.
 
 Ver también: [Estructura de archivos](es-01-6-estructura-archivos), [Glosario](es-01-8-glosario).

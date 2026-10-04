@@ -15,9 +15,10 @@ entries:
 - **Preferences**: a Language selector (System/Español/English) and a Theme selector
   (System/Light/Dark), which follow the system's by default. Changes are saved to
   `~/.config/bloguero/settings.json` and applied by restarting the app.
-- **About Bloguero**: the standard GNOME About window, with three views: *About* (logo, version,
-  description and a link to the project page), *Credits* (authorship and copyright) and *License*
-  (GPL-3).
+- **About Bloguero**: the standard GNOME About window. *About* shows the logo, the version, the
+  description, the repository link and GTK's standard license notice (GPL-3.0 or later, with a link to the
+  full text); *Credits* shows the authorship (with the e-mail as a link) and, with the interface in English,
+  who translated it.
 
 Below that, the window is split into two panes:
 

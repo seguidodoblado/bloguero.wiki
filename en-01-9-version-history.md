@@ -3,7 +3,13 @@
 This is a summary of the main milestones. Full detail lives in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.1.6 (2026-10-04)
+## Current version: 0.1.7 (2026-10-04)
+
+Tweaks the About window: it uses GTK's standard GPL-3.0-or-later license instead of a custom text, the
+authorship includes the e-mail as a link and the project link shows the repository address. With the
+interface in English, the translator credits are also shown.
+
+## 0.1.6 (2026-10-04)
 
 Adds the standard GNOME About window, with three views (About, Credits and License): version, authorship,
 a link to the project and the GPL-3 license. It opens from a new header menu, which also groups
