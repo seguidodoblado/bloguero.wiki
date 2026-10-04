@@ -25,7 +25,8 @@ src/bloguero/
 ├── i18n/
 │   └── __init__.py            # install() + _() (gettext, "bloguero" domain)
 └── ui/
-    ├── window.py               # MainWindow: login/loading/main view, save/conflict logic
+    ├── __init__.py             # UI package
+    ├── window.py               # MainWindow: login/loading/main view, header menu and About window, save/conflict logic
     ├── login.py                 # Login screen
     ├── post_list.py              # Blog selector, status filters, entry list
     ├── editor.py                  # Title, labels, scheduling, action buttons

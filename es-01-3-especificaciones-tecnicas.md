@@ -83,4 +83,14 @@ lanzador instalado hace `exec -a bloguero python3 ...`, que renombra `argv[0]` y
 `sys.executable`) y cierra el actual con `Gtk.Application.quit()`, en vez de un exec-in-place — así se
 evita que el proceso reaparecido se vea a sí mismo como una instancia secundaria de la app ya registrada.
 
+## Menú de la cabecera y «Acerca de»
+
+`ui/window.py` construye el botón de menú de la cabecera (`Gtk.MenuButton`, icono `open-menu-symbolic`) con
+un `Gio.Menu` de dos entradas que activan acciones del grupo `win`: `preferences` (abre
+`ui/preferences.py`) y `about`. La acción `about` presenta un `Gtk.AboutDialog` estándar con el nombre, la
+versión (`__version__`), el logotipo del tema (`bloguero`), la descripción, el enlace al repositorio, la
+autoría y el copyright. La licencia se pasa como `Gtk.License.CUSTOM` con un texto breve de GPL-3 que apunta
+al fichero `LICENSE` y a gnu.org, y `wrap_license=True`: así GTK muestra la vista *Licencia*. Los textos
+pasan por `_()` y están traducidos en `po/en.po`.
+
 Ver también: [Estructura de archivos](es-01-6-estructura-archivos), [Glosario](es-01-8-glosario).

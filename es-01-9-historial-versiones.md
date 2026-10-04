@@ -3,7 +3,33 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.1 (2026-10-01)
+## Versión actual: 0.1.6 (2026-10-04)
+
+Añade la ventana «Acerca de» estándar de GNOME, con tres vistas (Acerca de, Créditos y Licencia): versión,
+autoría, enlace al proyecto y licencia GPL-3. Se abre desde un nuevo menú en la cabecera, que también
+agrupa «Preferencias» (antes un botón de engranaje). Los textos nuevos están traducidos al inglés.
+
+## 0.1.5 (2026-10-02)
+
+Limpieza interna, sin cambios visibles: se elimina `ui/markdown_toolbar.py`, un módulo que la aplicación
+no usaba.
+
+## 0.1.4 (2026-10-01)
+
+«Guardar borrador» deja de llevar una clase de estilo que Mint-Y no define: el botón se queda neutro,
+«Publicar»/«Programar» siguen con el color de acción principal y «Borrar» en rojo.
+
+## 0.1.3 (2026-10-01)
+
+Los botones del editor se colorean según su peso: «Guardar borrador» y «Publicar»/«Programar» destacados,
+«Nueva entrada» y «Volver a borrador» neutros, «Borrar» en rojo.
+
+## 0.1.2 (2026-10-01)
+
+El panel izquierdo (lista de entradas) ya no crece hasta la mitad de la ventana al maximizarla: todo el
+espacio extra va al editor.
+
+## 0.1.1 (2026-10-01)
 
 Corrige dos problemas detectados tras publicar la 0.1.0:
 

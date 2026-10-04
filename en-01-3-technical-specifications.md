@@ -82,4 +82,14 @@ installed launcher does `exec -a bloguero python3 ...`, which renames `argv[0]` 
 `sys.executable`) and quits the current one with `Gtk.Application.quit()`, instead of an exec-in-place —
 that avoids the relaunched process seeing itself as a secondary instance of the already-registered app.
 
+## Header menu and About window
+
+`ui/window.py` builds the header's menu button (`Gtk.MenuButton`, `open-menu-symbolic` icon) with a
+two-entry `Gio.Menu` that triggers actions of the `win` group: `preferences` (opens `ui/preferences.py`)
+and `about`. The `about` action presents a standard `Gtk.AboutDialog` with the name, the version
+(`__version__`), the theme logo (`bloguero`), the description, the repository link, the authorship and the
+copyright. The license is passed as `Gtk.License.CUSTOM` with a short GPL-3 text pointing to the `LICENSE`
+file and to gnu.org, and `wrap_license=True`: that is what makes GTK show the *License* view. The strings go
+through `_()` and are translated in `po/en.po`.
+
 See also: [File Structure](en-01-6-file-structure), [Glossary](en-01-8-glossary).

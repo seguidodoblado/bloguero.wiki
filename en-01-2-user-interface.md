@@ -9,10 +9,15 @@ with an error message.
 
 ## Main window
 
-The header shows the app name and, on the right, a gear-icon button that opens **Preferences**: a
-Language selector (System/Español/English) and a Theme selector (System/Light/Dark), which follow the
-system's by default. Changes are saved to `~/.config/bloguero/settings.json` and applied by restarting
-the app.
+The header shows the app name and, on the right, a menu button ("Main menu", three-line icon) with two
+entries:
+
+- **Preferences**: a Language selector (System/Español/English) and a Theme selector
+  (System/Light/Dark), which follow the system's by default. Changes are saved to
+  `~/.config/bloguero/settings.json` and applied by restarting the app.
+- **About Bloguero**: the standard GNOME About window, with three views: *About* (logo, version,
+  description and a link to the project page), *Credits* (authorship and copyright) and *License*
+  (GPL-3).
 
 Below that, the window is split into two panes:
 

@@ -3,7 +3,32 @@
 This is a summary of the main milestones. Full detail lives in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.1.1 (2026-10-01)
+## Current version: 0.1.6 (2026-10-04)
+
+Adds the standard GNOME About window, with three views (About, Credits and License): version, authorship,
+a link to the project and the GPL-3 license. It opens from a new header menu, which also groups
+"Preferences" (formerly a gear button). The new strings are translated into English.
+
+## 0.1.5 (2026-10-02)
+
+Internal cleanup, nothing visible: `ui/markdown_toolbar.py`, a module the app did not use, is removed.
+
+## 0.1.4 (2026-10-01)
+
+"Save draft" no longer carries a style class that Mint-Y does not define: the button stays neutral,
+"Publish"/"Schedule" keep the primary-action color and "Delete" stays red.
+
+## 0.1.3 (2026-10-01)
+
+The editor buttons are colored by weight: "Save draft" and "Publish"/"Schedule" stand out, "New entry" and
+"Revert to draft" stay neutral, "Delete" is red.
+
+## 0.1.2 (2026-10-01)
+
+The left pane (entry list) no longer grows to half the window when maximized: all the extra space goes to
+the editor.
+
+## 0.1.1 (2026-10-01)
 
 Fixes two issues found after publishing 0.1.0:
 

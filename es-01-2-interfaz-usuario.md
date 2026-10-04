@@ -9,10 +9,15 @@ con un mensaje de error.
 
 ## Ventana principal
 
-La cabecera muestra el nombre de la app y, a la derecha, un botón con icono de engranaje que abre
-**Preferencias**: un selector de Idioma (Sistema/Español/English) y otro de Tema (Sistema/Claro/Oscuro),
-que siguen el del sistema por defecto. Los cambios se guardan en `~/.config/bloguero/settings.json` y se
-aplican reiniciando la aplicación.
+La cabecera muestra el nombre de la app y, a la derecha, un botón de menú («Menú principal», icono de
+tres líneas) con dos entradas:
+
+- **Preferencias**: un selector de Idioma (Sistema/Español/English) y otro de Tema (Sistema/Claro/Oscuro),
+  que siguen el del sistema por defecto. Los cambios se guardan en `~/.config/bloguero/settings.json` y se
+  aplican reiniciando la aplicación.
+- **Acerca de Bloguero**: la ventana «Acerca de» estándar de GNOME, con tres vistas: *Acerca de* (logotipo,
+  versión, descripción y enlace a la página del proyecto), *Créditos* (autoría y copyright) y *Licencia*
+  (GPL-3).
 
 Debajo, la ventana está dividida en dos paneles:
 
