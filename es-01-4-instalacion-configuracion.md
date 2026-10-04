@@ -29,7 +29,9 @@ sudo apt install ./bloguero_<versión>_all.deb
 `apt` resuelve las dependencias de tiempo de ejecución automáticamente: GTK 4/PyGObject, los clientes de
 Google (`python3-googleapi`, `python3-google-auth`, `python3-google-auth-oauthlib`), `python3-keyring`,
 `python3-markdown` y `python3-html2text`. No hace falta `pip` ni un entorno virtual para usar la
-aplicación ya instalada.
+aplicación ya instalada. El paquete instala el código en `/usr/share/bloguero` (hasta la 0.1.7, en
+`/opt/bloguero`), con su `copyright`, el `changelog` y las páginas de manual en inglés y español
+(`man bloguero`).
 
 ## 3. Entorno de desarrollo
 
@@ -53,7 +55,14 @@ python -m bloguero.app
 
 ```bash
 pytest
+ruff check .
+./build-deb.sh && lintian --fail-on error ../bloguero_<versión>_all.deb
 ```
+
+El CI de GitHub ejecuta esas mismas comprobaciones (los tests bajo `xvfb-run`, porque algunos crean widgets de
+GTK) y construye el `.deb`. Al subir una etiqueta `vX.Y.Z`, el workflow CD ejecuta el CI sobre ese commit y, solo si
+pasa, comprueba que la etiqueta coincide con `debian/changelog` y deja la release en borrador con ese mismo `.deb`
+(no lo vuelve a construir), las notas y su SHA-256, para que la revises y la publiques desde GitHub.
 
 ## 5. Traducciones
 

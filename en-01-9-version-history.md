@@ -3,7 +3,14 @@
 This is a summary of the main milestones. Full detail lives in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.1.7 (2026-10-04)
+## Current version: 0.1.8 (2026-10-04)
+
+Debian-compliant packaging: the `.deb` installs in `/usr/share/bloguero` (it used to be `/opt/bloguero`), with
+`copyright`, `changelog` and manual pages in English and Spanish, and passes lintian with no errors. The header
+menu shows system icons. The repository gets continuous integration (ruff, pytest and lintian) and a deployment
+that only leaves the release as a draft if CI passes.
+
+## 0.1.7 (2026-10-04)
 
 Tweaks the About window: it uses GTK's standard GPL-3.0-or-later license instead of a custom text, the
 authorship includes the e-mail as a link and the project link shows the repository address. With the

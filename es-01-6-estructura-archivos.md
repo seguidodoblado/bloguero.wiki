@@ -34,11 +34,21 @@ src/bloguero/
     └── preferences.py               # Ventana de Preferencias: idioma y tema, aplica reiniciando la app
 ```
 
+## Pruebas y calidad
+
+```
+tests/                 # pytest: conversión, i18n, editor enriquecido, ajustes, caché y tema
+pyproject.toml         # dependencias, pytest (pythonpath=src) y ruff (línea de 100, Python 3.11)
+.github/workflows/
+├── ci.yml             # ruff, pytest (bajo xvfb) y .deb + lintian; también reutilizable (workflow_call)
+└── cd.yml             # al subir una etiqueta vX.Y.Z: ejecuta el CI y, si pasa, publica en borrador el .deb del CI
+```
+
 ## Empaquetado
 
 ```
 build-deb.sh          # construye el .deb (comprueba que las versiones coincidan, compila i18n)
-debian/                # control, rules, changelog, postinst, .desktop, launcher
+debian/                # control, rules, changelog, copyright, postinst, .desktop, launcher y páginas de manual (bloguero.1, bloguero.es.1)
 i18n-extract.sh        # regenera po/bloguero.pot y actualiza po/*.po
 i18n-compile.sh        # compila po/*.po a src/bloguero/i18n/<idioma>/LC_MESSAGES/*.mo
 po/                     # po/bloguero.pot, po/en.po, po/README.md

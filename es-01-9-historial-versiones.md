@@ -3,7 +3,14 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.7 (2026-10-04)
+## Versión actual: 0.1.8 (2026-10-04)
+
+Empaquetado conforme a Debian: el `.deb` se instala en `/usr/share/bloguero` (antes en `/opt/bloguero`), con
+`copyright`, `changelog` y páginas de manual en inglés y español, y pasa lintian sin errores. El menú de la
+cabecera muestra iconos del sistema. El repositorio estrena integración continua (ruff, pytest y lintian) y un
+despliegue que solo deja la release en borrador si el CI pasa.
+
+## 0.1.7 (2026-10-04)
 
 Ajusta la ventana «Acerca de»: usa la licencia GPL-3.0 o posterior estándar de GTK en lugar de un texto
 propio, la autoría incluye el correo como enlace y el enlace al proyecto muestra la dirección del
