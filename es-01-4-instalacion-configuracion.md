@@ -2,20 +2,39 @@
 
 ## 1. Proyecto en Google Cloud (obligatorio)
 
-Blogger no ofrece una app pública: cada persona necesita su propio cliente OAuth de escritorio.
+Blogger no ofrece una app pública: **cada persona necesita su propio proyecto de Google Cloud y su propio
+cliente OAuth de escritorio**. Bloguero no lleva ninguno incluido, así que el archivo de credenciales
+(`client_secret.json`) es siempre imprescindible. Los pasos 1 a 4 se hacen una sola vez; el 5 es opcional pero
+recomendable.
 
 1. Crea un proyecto en [Google Cloud Console](https://console.cloud.google.com/projectcreate) y activa
    la **Blogger API** (biblioteca de APIs).
-2. Configura la pantalla de consentimiento OAuth: tipo **Externos** (una cuenta personal normal no puede
-   usar el tipo "Interno", que requiere Google Workspace), con tu propia cuenta como usuario de prueba, y
-   añade el scope `https://www.googleapis.com/auth/blogger`.
-3. Crea un cliente OAuth de tipo **App de escritorio** y descarga el JSON de credenciales.
-4. Guárdalo como `~/.config/bloguero/client_secret.json`.
+2. Configura la pantalla de consentimiento OAuth (Google Auth Platform): tipo **Externos** (una cuenta
+   personal normal no puede usar el tipo "Interno", que requiere Google Workspace), con tu correo como contacto
+   y como usuario de prueba, y añade el scope `https://www.googleapis.com/auth/blogger` (el de administrar
+   Blogger, no el `.readonly`).
+3. Crea un cliente OAuth de tipo **App de escritorio** y pulsa **Descargar JSON**. El secreto del cliente solo
+   se muestra al crearlo, así que descarga el archivo en ese momento.
+4. Guárdalo con ese nombre exacto y protégelo:
 
-Mientras el consentimiento esté en modo *Testing* (el estado por defecto), el token caduca a los 7 días;
-para uso estable, publica la app desde "Público" → "Publicar app" en Google Auth Platform (aceptando a
-mano el aviso de "app no verificada", ya que no es necesaria la verificación completa de Google para uso
-personal).
+   ```bash
+   mkdir -p ~/.config/bloguero
+   mv ~/Descargas/client_secret_*.json ~/.config/bloguero/client_secret.json
+   chmod 600 ~/.config/bloguero/client_secret.json
+   ```
+
+   Si falta, Bloguero lo avisa al intentar conectar; ver
+   [Solución de problemas](es-01-7-solucion-problemas).
+5. **Publica la app (opcional, recomendado).** Publicar es un paso aparte y **no sustituye al archivo
+   JSON**: solo evita que el token caduque. Mientras el consentimiento esté en modo *Testing* (el estado por
+   defecto), el token caduca a los 7 días y hay que iniciar sesión de nuevo. Para uso estable, en Google Auth
+   Platform → "Público" pulsa **Publicar app**. Tras publicar, ya no hace falta el usuario de prueba. La app
+   queda en producción **sin verificar**: al iniciar sesión verás el aviso de "Google no ha verificado esta
+   aplicación" y se acepta con **Avanzado** → **Ir a Bloguero (no seguro)**. No hace falta enviarla a verificar:
+   es una app de uso personal con tu propio cliente.
+
+Si ya tenías sesión iniciada cuando publicaste, el token anterior sigue caducando a los 7 días: cierra sesión
+(o borra el token del llavero) y conecta de nuevo para obtener uno nuevo.
 
 ## 2. Paquete DEB (recomendado)
 

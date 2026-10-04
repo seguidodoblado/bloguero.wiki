@@ -2,19 +2,37 @@
 
 ## 1. Google Cloud project (required)
 
-Blogger doesn't offer a public app: every person needs their own desktop OAuth client.
+Blogger doesn't offer a public app: **every person needs their own Google Cloud project and their own desktop
+OAuth client**. Bloguero doesn't ship any, so the credentials file (`client_secret.json`) is always required.
+Steps 1 to 4 are done once; step 5 is optional but recommended.
 
 1. Create a project in [Google Cloud Console](https://console.cloud.google.com/projectcreate) and enable
    the **Blogger API** (API library).
-2. Set up the OAuth consent screen: **External** type (a regular personal account can't use "Internal",
-   which requires Google Workspace), with your own account as a test user, and add the
-   `https://www.googleapis.com/auth/blogger` scope.
-3. Create an OAuth client of type **Desktop app** and download the credentials JSON.
-4. Save it as `~/.config/bloguero/client_secret.json`.
+2. Set up the OAuth consent screen (Google Auth Platform): **External** type (a regular personal account can't
+   use "Internal", which requires Google Workspace), with your e-mail as contact and as a test user, and add the
+   `https://www.googleapis.com/auth/blogger` scope (the manage-Blogger one, not `.readonly`).
+3. Create an OAuth client of type **Desktop app** and click **Download JSON**. The client secret is only
+   shown when it is created, so download the file then.
+4. Save it with exactly that name and protect it:
 
-While consent is in *Testing* mode (the default), the token expires after 7 days; for stable use,
-publish the app from "Audience" → "Publish app" in Google Auth Platform (manually accepting the
-"unverified app" warning, since full Google verification isn't required for personal use).
+   ```bash
+   mkdir -p ~/.config/bloguero
+   mv ~/Downloads/client_secret_*.json ~/.config/bloguero/client_secret.json
+   chmod 600 ~/.config/bloguero/client_secret.json
+   ```
+
+   If it is missing, Bloguero says so when you try to connect; see
+   [Troubleshooting](en-01-7-troubleshooting).
+5. **Publish the app (optional, recommended).** Publishing is a separate step and **does not replace the JSON
+   file**: it only stops the token from expiring. While consent is in *Testing* mode (the default), the token
+   expires after 7 days and you must sign in again. For stable use, in Google Auth Platform → "Audience"
+   click **Publish app**. After publishing, the test user is no longer needed. The app stays in production
+   **unverified**: when signing in you will see "Google hasn't verified this app", accepted with **Advanced** →
+   **Go to Bloguero (unsafe)**. There is no need to submit it for verification: it is a personal-use app with
+   your own client.
+
+If you were already signed in when you published, the previous token still expires after 7 days: sign out (or
+delete the token from the keyring) and connect again to get a new one.
 
 ## 2. DEB package (recommended)
 
