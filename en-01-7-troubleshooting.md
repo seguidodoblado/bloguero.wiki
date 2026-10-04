@@ -20,7 +20,7 @@ Either way, Bloguero deletes the invalid token on its own and returns to the log
 
 ## "Google hasn't verified this app" warning
 
-This is the normal warning while the OAuth consent screen is in *Testing* mode for a personal-use app.
+This is the normal warning for an unverified personal-use app, in both *Testing* and *In production* mode.
 Click **Advanced** → **Go to Bloguero (unsafe)** to continue. Full Google verification isn't required for
 personal use.
 

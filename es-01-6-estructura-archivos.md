@@ -19,6 +19,7 @@ src/bloguero/
 ├── store.py                # Caché SQLite (blogs, posts, dirty, mark_dirty)
 ├── convert.py               # HTML -> Markdown (solo para el diff legible del diálogo de conflictos)
 ├── settings.py               # Lee/escribe ~/.config/bloguero/settings.json (idioma, tema)
+├── session.py                  # Qué pantalla se muestra al arrancar según haya token guardado y datos en la caché
 ├── theme.py                   # Deriva el nombre de tema GTK claro/oscuro preservando el acento
 ├── assets/
 │   └── bloguero.svg          # Icono de la app, usado también como placeholder del cuerpo vacío
@@ -37,7 +38,7 @@ src/bloguero/
 ## Pruebas y calidad
 
 ```
-tests/                 # pytest: conversión, i18n, editor enriquecido, ajustes, caché y tema
+tests/                 # pytest: conversión, i18n, editor enriquecido, ajustes, caché, tema y pantalla de arranque
 pyproject.toml         # dependencias, pytest (pythonpath=src) y ruff (línea de 100, Python 3.11)
 .github/workflows/
 ├── ci.yml             # ruff, pytest (bajo xvfb) y .deb + lintian; también reutilizable (workflow_call)

@@ -58,4 +58,8 @@ If there's no network (or sign-in fails because of a connectivity issue), a bann
 warning that it's showing locally saved data. The app stays usable: you can keep viewing and editing
 cached entries, although saving to Blogger requires a connection.
 
+If what's missing is the session (there is no saved token, for example after deleting it) but there is cached
+data, the banner says "You are not signed in" and has a **Connect with Google** button to sign in without leaving
+the window (since 0.1.9). If the attempt fails for lack of network, the button stays there to retry.
+
 See also: [Usage Guide](en-01-5-usage-guide).

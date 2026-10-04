@@ -3,7 +3,13 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.8 (2026-10-04)
+## Versión actual: 0.1.9 (2026-10-05)
+
+Si no hay sesión guardada pero sí datos en la caché, el aviso «No has iniciado sesión» lleva un botón **Conectar con
+Google**; antes la aplicación mostraba los datos locales sin ofrecer cómo iniciar sesión. Se añade la política de
+privacidad (`PRIVACY.md`, en español e inglés), enlazada desde los README.
+
+## 0.1.8 (2026-10-04)
 
 Empaquetado conforme a Debian: el `.deb` se instala en `/usr/share/bloguero` (antes en `/opt/bloguero`), con
 `copyright`, `changelog` y páginas de manual en inglés y español, y pasa lintian sin errores. El menú de la

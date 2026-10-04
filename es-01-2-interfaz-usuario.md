@@ -59,4 +59,8 @@ lista avisando de que se están mostrando datos guardados localmente. La aplicac
 utilizable: puedes seguir viendo y editando entradas en caché, aunque guardar en Blogger requiere
 conexión.
 
+Si lo que falta es la sesión (no hay token guardado, por ejemplo tras borrarlo) pero hay datos en la caché, la
+franja dice «No has iniciado sesión» y lleva un botón **Conectar con Google** para iniciar sesión sin salir de la
+ventana (desde la 0.1.9). Si el intento falla por falta de red, el botón sigue ahí para reintentarlo.
+
 Ver también: [Guía de uso](es-01-5-guia-uso).

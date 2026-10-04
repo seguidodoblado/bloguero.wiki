@@ -20,7 +20,7 @@ En cualquier caso, Bloguero borra el token inválido solo y vuelve a la pantalla
 
 ## Aviso de "Google no ha verificado esta app"
 
-Es el aviso normal mientras el consentimiento OAuth esté en modo *Testing* con una app de uso personal.
+Es el aviso normal con una app de uso personal sin verificar, tanto en modo *Testing* como *En producción*.
 Pulsa **Avanzado** → **Ir a Bloguero (no seguro)** para continuar. No hace falta pasar por la
 verificación completa de Google para uso personal.
 

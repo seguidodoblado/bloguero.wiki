@@ -9,7 +9,8 @@ válido (`invalid_grant`/`RefreshError`), se borra automáticamente y la aplicac
 login.
 
 Mientras el consentimiento OAuth esté en modo *Testing* en Google Cloud, el refresh token caduca a los 7
-días, sea cual sea el uso que se le dé a la aplicación — es una limitación de Google, no de Bloguero.
+días, sea cual sea el uso que se le dé a la aplicación — es una limitación de Google, no de Bloguero. Publicar la app (*En producción*, sin verificación) la elimina. Qué datos
+trata la aplicación y dónde los guarda está en la [política de privacidad](https://github.com/seguidodoblado/bloguero/blob/main/PRIVACY.md).
 
 ## Cliente de la API de Blogger (v3)
 
