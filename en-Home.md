@@ -59,7 +59,7 @@ The project is personal, but the code is public. Bug reports and proposals can b
 
 ## 📄 License
 
-This project is distributed under the GNU General Public License, version 3 (`LICENSE` in the
+This project is distributed under the GNU General Public License, version 3 or later (`COPYING` in the
 repository).
 
 ---

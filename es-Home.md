@@ -61,7 +61,7 @@ abrirse como [issues en GitHub](https://github.com/seguidodoblado/bloguero/issue
 
 ## 📄 Licencia
 
-Este proyecto se distribuye bajo la GNU General Public License, versión 3 (`LICENSE` en el repositorio).
+Este proyecto se distribuye bajo la GNU General Public License, versión 3 o posterior (`COPYING` en el repositorio).
 
 ---
 
