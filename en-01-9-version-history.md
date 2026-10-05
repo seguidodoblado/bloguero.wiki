@@ -3,7 +3,11 @@
 This is a summary of the main milestones. Full detail lives in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.1.10 (2026-10-05)
+## Current version: 0.1.11 (2026-10-05)
+
+"Schedule publication" is a check box again instead of a switch.
+
+## 0.1.10 (2026-10-05)
 
 Real application ID (`io.github.seguidodoblado.Bloguero`, the form Flathub requires for GitHub-hosted projects,
 instead of one that assumed an owned domain) and the English text of the code of conduct fixed. No saved data

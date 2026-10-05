@@ -32,7 +32,7 @@ Debajo, la ventana está dividida en dos paneles:
 ### Panel derecho (editor)
 
 - **Título** y **Etiquetas** (separadas por comas).
-- **Programar publicación**: interruptor + selector de fecha y hora (calendario emergente). Si está
+- **Programar publicación**: casilla + selector de fecha y hora (calendario emergente). Si está
   activo, el botón «Publicar» pasa a llamarse «Programar».
 - **Cuerpo**, con una barra de formato enriquecido justo encima del área de texto:
 

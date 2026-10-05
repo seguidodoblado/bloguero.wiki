@@ -32,7 +32,7 @@ Below that, the window is split into two panes:
 ### Right pane (editor)
 
 - **Title** and **Labels** (comma-separated).
-- **Schedule publication**: switch + date/time picker (popover calendar). When active, the "Publish"
+- **Schedule publication**: check box + date/time picker (popover calendar). When active, the "Publish"
   button is relabeled "Schedule".
 - **Body**, with a rich-formatting toolbar right above the text area:
 

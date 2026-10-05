@@ -3,7 +3,11 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.10 (2026-10-05)
+## Versión actual: 0.1.11 (2026-10-05)
+
+«Programar publicación» vuelve a ser una casilla en lugar de un interruptor.
+
+## 0.1.10 (2026-10-05)
 
 Identificador de aplicación real (`io.github.seguidodoblado.Bloguero`, la forma que exige Flathub para proyectos
 alojados en GitHub, en lugar de uno que suponía un dominio propio) y texto en inglés del código de conducta
