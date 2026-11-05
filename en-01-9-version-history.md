@@ -3,7 +3,11 @@
 This is a summary of the main milestones. Full detail lives in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.1.11 (2026-10-05)
+## Current version: 0.1.12 (2026-11-06)
+
+Fixes synchronisation with more than 10 posts: the second page of results failed, the application stayed on "Offline" showing only the cache, and new drafts or changes made on the web did not appear. Drafts deleted on the web are now also removed from the local cache. Errors are logged to `~/.cache/bloguero/bloguero.log`.
+
+## 0.1.11 (2026-10-05)
 
 "Schedule publication" is a check box again instead of a switch.
 

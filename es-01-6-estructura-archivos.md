@@ -6,6 +6,7 @@
 - **Refresh token**: libsecret (Secret Service), vía `keyring` — nunca en disco en claro.
 - **Preferencias** (idioma y tema): `~/.config/bloguero/settings.json`.
 - **Caché**: `~/.cache/bloguero/bloguero.db` (SQLite; blogs, entradas, estado `dirty`).
+- **Registro de errores**: `~/.cache/bloguero/bloguero.log` (rotado, 200 KB; solo el tipo de error y su traza, sin el contenido de las entradas ni credenciales).
 
 ## Código fuente (repositorio)
 
@@ -16,7 +17,8 @@ src/bloguero/
 ├── auth.py              # OAuth de escritorio (loopback) + libsecret
 ├── api.py                # BloggerClient: cliente de la Blogger API v3
 ├── models.py              # Blog, Post
-├── store.py                # Caché SQLite (blogs, posts, dirty, mark_dirty)
+├── store.py                # Caché SQLite (blogs, posts, dirty, mark_dirty, prune_posts)
+├── logsetup.py              # Registro de errores en ~/.cache/bloguero/bloguero.log
 ├── convert.py               # HTML -> Markdown (solo para el diff legible del diálogo de conflictos)
 ├── settings.py               # Lee/escribe ~/.config/bloguero/settings.json (idioma, tema)
 ├── session.py                  # Qué pantalla se muestra al arrancar según haya token guardado y datos en la caché

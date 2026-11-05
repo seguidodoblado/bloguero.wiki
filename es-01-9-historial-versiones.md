@@ -3,7 +3,11 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.11 (2026-10-05)
+## Versión actual: 0.1.12 (2026-11-06)
+
+Corrige la sincronización con más de 10 entradas: la segunda página de resultados fallaba, la aplicación se quedaba en «Sin conexión» mostrando solo la caché, y los borradores nuevos o los cambios hechos en la web no aparecían. Los borradores borrados en la web también se quitan ya de la caché local. Los errores quedan registrados en `~/.cache/bloguero/bloguero.log`.
+
+## 0.1.11 (2026-10-05)
 
 «Programar publicación» vuelve a ser una casilla en lugar de un interruptor.
 
