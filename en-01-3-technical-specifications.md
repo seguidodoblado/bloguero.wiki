@@ -9,7 +9,7 @@ is stored in libsecret via `keyring`, never in a plaintext file. If the saved to
 
 While the OAuth consent screen is in *Testing* mode in Google Cloud, the refresh token expires after 7
 days regardless of how the app is used — that's a Google limitation, not Bloguero's. Publishing the app (*In production*, unverified) removes it. What data
-the application handles and where it stores it is in the [privacy policy](https://github.com/seguidodoblado/bloguero/blob/main/PRIVACY.en.md).
+the application handles and where it stores it is in the [privacy policy](https://github.com/seguidodoblado/bloguero/blob/main/PRIVACY.md#-english).
 
 ## Blogger API (v3) client
 
