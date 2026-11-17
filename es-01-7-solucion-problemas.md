@@ -49,6 +49,13 @@ La lista se refresca en segundo plano al cambiar de blog o de filtro, y tras cua
 guardado. Si editaste la misma entrada desde otro sitio, al intentar guardar aquí aparecerá el diálogo de
 conflicto (ver [Guía de uso](es-01-5-guia-uso)) en vez de sobrescribir en silencio.
 
+## Las tildes quedan flotando en los campos de texto
+
+Con IBus 1.5.29 y GTK4 la tecla muerta no se confirmaba y la tilde se quedaba suelta. Desde la próxima
+versión, si la sesión usa `GTK_IM_MODULE=ibus`, Bloguero usa el método de entrada integrado de GTK, que
+compone bien las teclas muertas. Contrapartida: dentro de Bloguero no funcionan los motores de IBus que
+componen caracteres (japonés, chino, coreano…).
+
 ## Otras limitaciones conocidas
 
 - No se pueden subir imágenes: la API de Blogger no ofrece ningún endpoint para ello.

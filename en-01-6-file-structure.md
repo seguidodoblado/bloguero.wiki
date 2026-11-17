@@ -12,7 +12,7 @@
 
 ```
 src/bloguero/
-├── __init__.py        # __version__
+├── __init__.py        # __version__ and, if the session uses GTK_IM_MODULE=ibus, switches it to "simple" before GTK starts (floating accents)
 ├── app.py              # GTK application (Gtk.Application), entry point
 ├── auth.py              # Desktop OAuth (loopback) + libsecret
 ├── api.py                # BloggerClient: Blogger API v3 client
@@ -40,7 +40,7 @@ src/bloguero/
 ## Tests and quality
 
 ```
-tests/                 # pytest: conversion, i18n, rich text editor, settings, cache, theme and startup state
+tests/                 # pytest: API client, conversion, i18n, input method, error log, rich text editor, settings, cache, theme and startup state
 pyproject.toml         # dependencies, pytest (pythonpath=src) and ruff (line length 100, Python 3.11)
 .github/workflows/
 ├── ci.yml             # ruff, pytest (under xvfb) and .deb + lintian; also reusable (workflow_call)

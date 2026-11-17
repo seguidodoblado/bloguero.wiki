@@ -49,6 +49,13 @@ The list refreshes in the background when switching blogs or filters, and after 
 edited the same entry from somewhere else, trying to save here will show the conflict dialog (see
 [Usage Guide](en-01-5-usage-guide)) instead of silently overwriting it.
 
+## Accents stay floating in text fields
+
+With IBus 1.5.29 and GTK4 the dead key was not committed and the accent stayed loose. From the next
+version, if the session uses `GTK_IM_MODULE=ibus`, Bloguero uses GTK's built-in input method, which
+composes dead keys correctly. Trade-off: inside Bloguero, IBus engines that compose characters
+(Japanese, Chinese, Korean…) do not work.
+
 ## Other known limitations
 
 - Images can't be uploaded: the Blogger API offers no endpoint for that.

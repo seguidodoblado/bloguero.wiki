@@ -12,7 +12,7 @@
 
 ```
 src/bloguero/
-├── __init__.py        # __version__
+├── __init__.py        # __version__ y, si la sesión usa GTK_IM_MODULE=ibus, lo cambia a «simple» antes de arrancar GTK (tildes flotantes)
 ├── app.py              # Aplicación GTK (Gtk.Application), punto de entrada
 ├── auth.py              # OAuth de escritorio (loopback) + libsecret
 ├── api.py                # BloggerClient: cliente de la Blogger API v3
@@ -40,7 +40,7 @@ src/bloguero/
 ## Pruebas y calidad
 
 ```
-tests/                 # pytest: conversión, i18n, editor enriquecido, ajustes, caché, tema y pantalla de arranque
+tests/                 # pytest: cliente de la API, conversión, i18n, método de entrada, registro de errores, editor enriquecido, ajustes, caché, tema y pantalla de arranque
 pyproject.toml         # dependencias, pytest (pythonpath=src) y ruff (línea de 100, Python 3.11)
 .github/workflows/
 ├── ci.yml             # ruff, pytest (bajo xvfb) y .deb + lintian; también reutilizable (workflow_call)
