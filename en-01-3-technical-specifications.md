@@ -48,7 +48,7 @@ SQLite (`store.py`), `blogs` and `posts` tables (columns: `id`, `blog_id`, `titl
 
 - The list is painted instantly from the cache on startup, and refreshed in the background against the
   API.
-- Every change in the editor (title, labels or body) of an already-existing entry marks `dirty=1` and
+- Every change in the editor (title, labels or body, including a formatting-only change) of an already-existing entry marks `dirty=1` and
   persists the content to the local cache right away, without waiting for a "Save" click.
 - If the background refresh brings back a newer server version for an entry marked `dirty`, the local
   changes are kept instead of being overwritten.

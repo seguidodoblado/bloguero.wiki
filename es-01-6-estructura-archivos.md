@@ -41,9 +41,11 @@ src/bloguero/
 
 ```
 tests/                 # pytest: cliente de la API, conversión, i18n, método de entrada, registro de errores, editor enriquecido, ajustes, caché, tema y pantalla de arranque
+├── test_gui.py        # lanza las pruebas de la interfaz en un proceso aislado
+└── gui/               # conftest.py (andamiaje), fakes.py (Blogger y llavero simulados) y test_flows.py
 pyproject.toml         # dependencias, pytest (pythonpath=src) y ruff (línea de 100, Python 3.11)
 .github/workflows/
-├── ci.yml             # ruff, pytest (bajo xvfb) y .deb + lintian; también reutilizable (workflow_call)
+├── ci.yml             # ruff, pytest (bajo xvfb), pruebas de la interfaz y .deb + lintian; también reutilizable (workflow_call)
 └── cd.yml             # al subir una etiqueta vX.Y.Z: ejecuta el CI y, si pasa, publica en borrador el .deb del CI
 ```
 

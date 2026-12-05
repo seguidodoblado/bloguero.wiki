@@ -3,7 +3,15 @@
 Este es un resumen de los hitos principales. El detalle completo está en
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) del repositorio.
 
-## Versión actual: 0.1.12 (2026-11-06)
+## Versión actual: 0.1.14 (2026-12-05)
+
+Un cambio solo de formato (negrita, cita, enlace, color…) ya se guarda en la caché local: antes se perdía al cerrar sin haber escrito nada. El repositorio añade pruebas automáticas de la interfaz, en un job propio de la CI.
+
+## 0.1.13 (2026-11-17)
+
+Las tildes ya no quedan flotando en los campos de texto con `GTK_IM_MODULE=ibus` (se usa el método de entrada integrado de GTK, así que dentro de Bloguero no funcionan los motores de IBus que componen caracteres). Los documentos del repositorio pasan a ser un único fichero en español e inglés.
+
+## 0.1.12 (2026-11-06)
 
 Corrige la sincronización con más de 10 entradas: la segunda página de resultados fallaba, la aplicación se quedaba en «Sin conexión» mostrando solo la caché, y los borradores nuevos o los cambios hechos en la web no aparecían. Los borradores borrados en la web también se quitan ya de la caché local. Los errores quedan registrados en `~/.cache/bloguero/bloguero.log`.
 

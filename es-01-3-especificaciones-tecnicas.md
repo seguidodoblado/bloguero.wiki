@@ -49,7 +49,7 @@ SQLite (`store.py`), tablas `blogs` y `posts` (columnas: `id`, `blog_id`, `title
 `html`, `updated`, `dirty`). Comportamiento:
 
 - La lista se pinta al instante desde la caché al arrancar, y se refresca en segundo plano contra la API.
-- Cada cambio en el editor (título, etiquetas o cuerpo) de una entrada ya existente marca `dirty=1` y
+- Cada cambio en el editor (título, etiquetas o cuerpo, incluido un cambio solo de formato) de una entrada ya existente marca `dirty=1` y
   persiste el contenido en la caché local al momento, sin esperar a pulsar «Guardar».
 - Si el refresco en segundo plano trae una versión más reciente del servidor para una entrada marcada
   `dirty`, se conservan los cambios locales en vez de sobrescribirlos.

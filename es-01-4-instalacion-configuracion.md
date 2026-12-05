@@ -78,8 +78,13 @@ ruff check .
 ./build-deb.sh && lintian --fail-on error ../bloguero_<versión>_all.deb
 ```
 
+Un `pytest` normal nunca abre ventanas en tu escritorio ni toca tus datos: las pruebas de la interfaz
+(`tests/gui/`) las lanza `tests/test_gui.py` en un proceso aislado, sin red y con servidor X, bus D-Bus y `HOME`
+temporales. Necesitan además `xvfb`, `xauth`, `dbus-daemon` y poder crear espacios de nombres sin privilegios; si
+falta algo se omiten (con `BLOGUERO_REQUIRE_GUI=1`, como en la CI, es un fallo).
+
 El CI de GitHub ejecuta esas mismas comprobaciones (los tests bajo `xvfb-run`, porque algunos crean widgets de
-GTK) y construye el `.deb`. Al subir una etiqueta `vX.Y.Z`, el workflow CD ejecuta el CI sobre ese commit y, solo si
+GTK, y las pruebas de la interfaz en un job propio) y construye el `.deb`. Al subir una etiqueta `vX.Y.Z`, el workflow CD ejecuta el CI sobre ese commit y, solo si
 pasa, comprueba que la etiqueta coincide con `debian/changelog` y deja la release en borrador con ese mismo `.deb`
 (no lo vuelve a construir), las notas y su SHA-256, para que la revises y la publiques desde GitHub.
 

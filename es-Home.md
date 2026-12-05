@@ -80,4 +80,4 @@ repositorio.
 
 ---
 
-**Última actualización**: 2026-10-01
+**Última actualización**: 2026-12-05

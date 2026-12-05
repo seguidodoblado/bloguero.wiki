@@ -78,4 +78,4 @@ See [Version History](en-01-9-version-history) or the repository's full `CHANGEL
 
 ---
 
-**Last updated**: 2026-10-01
+**Last updated**: 2026-12-05

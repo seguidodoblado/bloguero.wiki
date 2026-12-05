@@ -3,7 +3,15 @@
 This is a summary of the main milestones. Full detail lives in
 [`CHANGELOG.md`](https://github.com/seguidodoblado/bloguero/blob/main/CHANGELOG.md) in the repository.
 
-## Current version: 0.1.12 (2026-11-06)
+## Current version: 0.1.14 (2026-12-05)
+
+A formatting-only change (bold, quote, link, color…) is now saved to the local cache: before, it was lost if you closed the app without typing anything. The repository adds automated interface tests, in their own CI job.
+
+## 0.1.13 (2026-11-17)
+
+Accents no longer stay floating in text fields with `GTK_IM_MODULE=ibus` (GTK's built-in input method is used, so IBus engines that compose characters don't work inside Bloguero). Repository documents become a single file in Spanish and English.
+
+## 0.1.12 (2026-11-06)
 
 Fixes synchronisation with more than 10 posts: the second page of results failed, the application stayed on "Offline" showing only the cache, and new drafts or changes made on the web did not appear. Drafts deleted on the web are now also removed from the local cache. Errors are logged to `~/.cache/bloguero/bloguero.log`.
 

@@ -41,9 +41,11 @@ src/bloguero/
 
 ```
 tests/                 # pytest: API client, conversion, i18n, input method, error log, rich text editor, settings, cache, theme and startup state
+├── test_gui.py        # launches the interface tests in an isolated process
+└── gui/               # conftest.py (scaffolding), fakes.py (fake Blogger and keyring) and test_flows.py
 pyproject.toml         # dependencies, pytest (pythonpath=src) and ruff (line length 100, Python 3.11)
 .github/workflows/
-├── ci.yml             # ruff, pytest (under xvfb) and .deb + lintian; also reusable (workflow_call)
+├── ci.yml             # ruff, pytest (under xvfb), interface tests and .deb + lintian; also reusable (workflow_call)
 └── cd.yml             # when a vX.Y.Z tag is pushed: runs CI and, if it passes, publishes the CI's .deb as a draft
 ```
 

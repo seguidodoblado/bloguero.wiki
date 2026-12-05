@@ -75,7 +75,13 @@ ruff check .
 ./build-deb.sh && lintian --fail-on error ../bloguero_<version>_all.deb
 ```
 
-GitHub CI runs those same checks (tests under `xvfb-run`, since some create GTK widgets) and builds the `.deb`.
+A plain `pytest` never opens windows on your desktop or touches your data: the interface tests (`tests/gui/`)
+are launched by `tests/test_gui.py` in an isolated process, with no network and a temporary X server, D-Bus bus and
+`HOME`. They also need `xvfb`, `xauth`, `dbus-daemon` and unprivileged namespaces; if something is missing they are
+skipped (with `BLOGUERO_REQUIRE_GUI=1`, as in CI, that is a failure).
+
+GitHub CI runs those same checks (tests under `xvfb-run`, since some create GTK widgets, and the interface tests
+in their own job) and builds the `.deb`.
 When a `vX.Y.Z` tag is pushed, the CD workflow runs CI on that commit and, only if it passes, checks that the tag
 matches `debian/changelog` and leaves the release as a draft with that same `.deb` (it doesn't build it again), the
 notes and its SHA-256, for you to review and publish from GitHub.
