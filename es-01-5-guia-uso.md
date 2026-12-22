@@ -20,10 +20,18 @@ estado.
 
 1. Pulsa **Nueva entrada** (limpia el editor si tenías otra entrada abierta).
 2. Escribe el título, las etiquetas (separadas por comas) y el cuerpo, usando la barra de formato para
-   negrita, listas, enlaces, etc.
+   negrita, listas, enlaces, **imágenes**, etc.
 3. **Guardar borrador** la guarda en Blogger como borrador (puedes seguir editándola más tarde).
 4. **Publicar** la publica de inmediato. Si marcaste **Programar publicación** con una fecha futura, el
    mismo botón (ahora llamado **Programar**) la deja programada en vez de publicarla ya.
+
+## Insertar imágenes
+
+Pulsa el botón **Insertar imagen** de la barra de formato y elige un archivo JPG, JPEG, PNG o GIF (hasta
+200 MB). La imagen se sube a [Catbox](https://catbox.moe/) en segundo plano y se inserta en el cursor como
+etiqueta `<img>` con vista previa local inmediata. Ten en cuenta que las imágenes subidas quedan alojadas
+en un servicio externo y sujetas a sus condiciones de uso; si abres una entrada que ya contenía imágenes
+externas, se muestra un marcador compacto sin descargarlas automáticamente.
 
 ## Editar una entrada existente
 

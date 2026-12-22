@@ -18,10 +18,18 @@ Use the dropdown at the top to switch blogs (if you have more than one). The thr
 
 1. Click **New entry** (clears the editor if another entry was open).
 2. Type the title, labels (comma-separated) and body, using the formatting toolbar for bold, lists,
-   links, etc.
+   links, **images**, etc.
 3. **Save draft** saves it to Blogger as a draft (you can keep editing it later).
 4. **Publish** publishes it right away. If you checked **Schedule publication** with a future date, the
    same button (now labeled **Schedule**) leaves it scheduled instead of publishing immediately.
+
+## Inserting images
+
+Click the **Insert image** button on the formatting toolbar and choose a JPG, JPEG, PNG or GIF file (up
+to 200 MB). The image is uploaded to [Catbox](https://catbox.moe/) in the background and inserted at the
+cursor as an `<img>` tag with an immediate local preview. Keep in mind that uploaded images are hosted on
+an external service and subject to its terms of use; when opening an entry that already contains external
+images, a compact placeholder is shown without downloading them automatically.
 
 ## Editing an existing entry
 

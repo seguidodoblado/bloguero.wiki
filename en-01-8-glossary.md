@@ -45,4 +45,8 @@ that date arrives; it doesn't require Bloguero to be open at that moment.
 opened it — a sign it changed somewhere else while you were editing. Bloguero warns before overwriting
 instead of saving silently.
 
+**Catbox**
+: External file-hosting service (`catbox.moe`) used by Bloguero to upload images (JPG, JPEG, PNG and GIF,
+up to 200 MB) and insert them by their public URL inside an `<img>` tag.
+
 See also: [Technical Specifications](en-01-3-technical-specifications).

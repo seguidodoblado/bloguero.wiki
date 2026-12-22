@@ -17,8 +17,8 @@ entries:
   `~/.config/bloguero/settings.json` and applied by restarting the app.
 - **About Bloguero**: the standard GNOME About window. *About* shows the logo, the version, the
   description, the repository link and GTK's standard license notice (GPL-3.0 or later, with a link to the
-  full text); *Credits* shows the authorship (with the e-mail as a link) and, with the interface in English,
-  who translated it.
+  full text); *Credits* shows the authorship (with the e-mail as a link), third-party services
+  (Blogger/Google and Catbox) and, with the interface in English, who translated it.
 
 Below that, the window is split into two panes:
 
@@ -45,6 +45,7 @@ Below that, the window is split into two panes:
   | `<>` | Marks the selected text as code |
   | Link | Opens a box for the URL and applies it to the selected text |
   | Text color | Opens the system's color picker |
+  | Insert image | Uploads an image (JPG, JPEG, PNG or GIF, up to 200 MB) to Catbox and inserts `<img>` at the cursor with a local preview |
 
   While no entry is selected and no text has been typed, the body shows the app's icon centered, as an
   empty-state placeholder.

@@ -16,6 +16,7 @@ src/bloguero/
 ├── app.py              # GTK application (Gtk.Application), entry point
 ├── auth.py              # Desktop OAuth (loopback) + libsecret
 ├── api.py                # BloggerClient: Blogger API v3 client
+├── catbox.py             # Image uploads to Catbox (JPG, JPEG, PNG, GIF; up to 200 MB)
 ├── models.py              # Blog, Post
 ├── store.py                # SQLite cache (blogs, posts, dirty, mark_dirty, prune_posts)
 ├── logsetup.py              # Error log in ~/.cache/bloguero/bloguero.log
@@ -40,7 +41,7 @@ src/bloguero/
 ## Tests and quality
 
 ```
-tests/                 # pytest: API client, conversion, i18n, input method, error log, rich text editor, settings, cache, theme and startup state
+tests/                 # pytest: API client, Catbox, conversion, i18n, input method, error log, rich text editor, settings, cache, theme and startup state
 ├── test_gui.py        # launches the interface tests in an isolated process
 └── gui/               # conftest.py (scaffolding), fakes.py (fake Blogger and keyring) and test_flows.py
 pyproject.toml         # dependencies, pytest (pythonpath=src) and ruff (line length 100, Python 3.11)

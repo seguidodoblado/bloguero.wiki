@@ -29,17 +29,32 @@ the application handles and where it stores it is in the [privacy policy](https:
 `RichTextEditor` (`ui/rich_text.py`) is a `Gtk.TextView` with formatting applied via `Gtk.TextTag` — no
 external HTML engine or WebKit involved. It serializes both ways:
 
-- **To HTML** (`buffer_to_html`): walks the buffer line by line, detects block-level tags (heading,
-  quote, list) and, within each line, the inline-tagged runs (bold, italic, underline, strikethrough,
-  code, link, color), emitting the corresponding nested HTML.
+- **To HTML** (`buffer_to_html`): walks the buffer line by line (using `get_slice()` to preserve image
+  anchors), detects block-level tags (heading, quote, list) and, within each line, the inline-tagged runs
+  (bold, italic, underline, strikethrough, code, link, color) and images (`Gtk.TextChildAnchor` serialized
+  to `<img src="...">`), emitting the corresponding nested HTML.
 - **From HTML** (`html_to_buffer`): a standard-library `HTMLParser` walks the tags (`<strong>`, `<em>`,
-  `<u>`, `<s>`, `<code>`, `<a href>`, `<span style="color:...">`, `<h1>`/`<h2>`, `<blockquote>`,
-  `<ul>`/`<ol>`/`<li>`) and applies the matching `Gtk.TextTag`s while inserting the text. Purely
-  structural whitespace between tags (indentation from "pretty" HTML) is ignored so it doesn't insert
-  spurious line breaks.
+  `<u>`, `<s>`, `<code>`, `<a href>`, `<span style="color:...">`, `<img>`, `<h1>`/`<h2>`, `<blockquote>`,
+  `<ul>`/`<ol>`/`<li>`) and applies the matching `Gtk.TextTag`s (or creates `Gtk.TextChildAnchor`s for
+  images) while inserting the text. Purely structural whitespace between tags (indentation from "pretty"
+  HTML) is ignored so it doesn't insert spurious line breaks.
 
 The HTML going in and out of this editor is exactly what the Blogger API expects and returns: there's no
 Markdown anywhere in the save flow.
+
+## Image uploads (Catbox)
+
+`catbox.py` uploads images directly to `https://catbox.moe/user/api.php` using a `POST`
+`multipart/form-data` request (`reqtype=fileupload`, `fileToUpload`, `User-Agent: Bloguero`), following the
+same model as Telegraph Writer:
+
+- Accepts only **JPG, JPEG, PNG and GIF**, up to **200 MB**.
+- The upload runs in a background thread (`threading.Thread`) so the UI never freezes; while in progress,
+  the insert-image button is disabled and "Uploading image…" is shown.
+- On completion, `<img src="https://files.catbox.moe/...">` (without the local filename in `alt`) is
+  inserted at the cursor, showing a thumbnail with `Gtk.Picture` loaded from the local file.
+- Images already present in Blogger's HTML are shown as a compact placeholder (`Image: ...`) without
+  automatically downloading them from external servers.
 
 ## Local cache and offline work
 
@@ -91,7 +106,8 @@ and `about`. The `about` action presents a standard `Gtk.AboutDialog` with the n
 (`__version__`), the theme logo (`bloguero`), the description, the repository link, the authorship and the
 copyright. The license uses the predefined type `Gtk.License.GPL_3_0` (GPL-3.0 or later, the same one
 `pyproject.toml` declares), with no custom text: GTK shows its standard notice with a link to the full
-text. The authorship is passed as `"Name <e-mail>"` and GTK turns the e-mail into a link. The translator
+text. The authorship is passed as `"Name <e-mail>"` and GTK turns the e-mail into a link. A "Third-party services"
+credit section is also added with Blogger (Google) and Catbox (image hosting). The translator
 credits use `translator_credits=_("translator-credits")`: it is one more catalog string, and each
 `po/<language>.po` puts its translators in its `msgstr`, one per line (separated by `\n`) with an
 optional `<e-mail>`. If a language does not translate it (Spanish, the source language, has no catalog),

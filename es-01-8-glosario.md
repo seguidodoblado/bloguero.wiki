@@ -45,4 +45,8 @@ mismo al llegar esa fecha; no requiere que Bloguero esté abierto en ese momento
 cuando la abriste, señal de que cambió en otro sitio mientras la editabas. Bloguero avisa antes de
 sobrescribir en vez de guardar en silencio.
 
+**Catbox**
+: Servicio externo de alojamiento de archivos (`catbox.moe`) usado por Bloguero para subir imágenes
+(JPG, JPEG, PNG y GIF, hasta 200 MB) e insertarlas mediante su URL pública en una etiqueta `<img>`.
+
 Ver también: [Especificaciones técnicas](es-01-3-especificaciones-tecnicas).

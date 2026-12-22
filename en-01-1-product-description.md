@@ -22,14 +22,15 @@ changed somewhere else while you were editing it. Bloguero:
 - Keeps unsaved changes even if you close the app or lose connection.
 - Warns you if the entry changed on Blogger from somewhere else before letting you overwrite it.
 - Lets you schedule publication by date and time, instead of having to be present to publish.
-- Offers a native GTK rich editor (bold, italic, lists, links, text color…) with no need to write HTML
-  by hand.
+- Offers a native GTK rich editor (bold, italic, lists, links, text color, images uploaded to
+  Catbox…) with no need to write HTML by hand.
 
 ## What it does NOT do
 
 - It doesn't manage comments or Blogger's static pages.
-- It doesn't upload images: the Blogger API offers no endpoint for that — you can only link to images
-  already hosted elsewhere.
+- It doesn't host images itself or automatically download external images when opening entries: to
+  upload an image it uses the external service [Catbox](https://catbox.moe/), since the Blogger API
+  offers no endpoint for uploading them.
 - It has no server of its own and doesn't share credentials between users: each person needs their own
   Google Cloud project and OAuth client (see
   [Installation & Setup](en-01-4-installation-and-setup)).

@@ -17,8 +17,8 @@ tres líneas) con dos entradas:
   aplican reiniciando la aplicación.
 - **Acerca de Bloguero**: la ventana «Acerca de» estándar de GNOME. En *Acerca de* aparecen el logotipo, la
   versión, la descripción, el enlace al repositorio y el aviso estándar de licencia de GTK (GPL-3.0 o
-  posterior, con enlace al texto completo); en *Créditos*, la autoría (con el correo como enlace) y, con la
-  interfaz en inglés, quién tradujo la interfaz.
+  posterior, con enlace al texto completo); en *Créditos*, la autoría (con el correo como enlace), los
+  servicios de terceros (Blogger/Google y Catbox) y, con la interfaz en inglés, quién tradujo la interfaz.
 
 Debajo, la ventana está dividida en dos paneles:
 
@@ -45,6 +45,7 @@ Debajo, la ventana está dividida en dos paneles:
   | `<>` | Marca el texto seleccionado como código |
   | Enlace | Abre un cuadro para la URL y la aplica al texto seleccionado |
   | Color de texto | Abre el selector de color del sistema |
+  | Insertar imagen | Sube una imagen (JPG, JPEG, PNG o GIF, hasta 200 MB) a Catbox e inserta `<img>` en el cursor con vista previa local |
 
   Mientras no hay ninguna entrada seleccionada ni texto escrito, el cuerpo muestra el icono de la
   aplicación centrado, a modo de estado vacío.

@@ -31,17 +31,33 @@ trata la aplicación y dónde los guarda está en la [política de privacidad](h
 `RichTextEditor` (`ui/rich_text.py`) es un `Gtk.TextView` con formato aplicado mediante `Gtk.TextTag` —
 sin motor HTML externo ni WebKit. Serializa en ambas direcciones:
 
-- **A HTML** (`buffer_to_html`): recorre el buffer línea a línea, detecta las etiquetas de bloque
-  (título, cita, lista) y, dentro de cada línea, los tramos con etiquetas en línea (negrita, cursiva,
-  subrayado, tachado, código, enlace, color), generando el HTML anidado correspondiente.
+- **A HTML** (`buffer_to_html`): recorre el buffer línea a línea (usando `get_slice()` para conservar los
+  anclajes de imagen), detecta las etiquetas de bloque (título, cita, lista) y, dentro de cada línea, los
+  tramos con etiquetas en línea (negrita, cursiva, subrayado, tachado, código, enlace, color) e imágenes
+  (`Gtk.TextChildAnchor` serializado a `<img src="...">`), generando el HTML anidado correspondiente.
 - **Desde HTML** (`html_to_buffer`): un `HTMLParser` de la biblioteca estándar recorre las etiquetas
-  (`<strong>`, `<em>`, `<u>`, `<s>`, `<code>`, `<a href>`, `<span style="color:...">`, `<h1>`/`<h2>`,
-  `<blockquote>`, `<ul>`/`<ol>`/`<li>`) y va aplicando los `Gtk.TextTag` correspondientes mientras inserta
-  el texto. El espacio en blanco puramente estructural entre etiquetas (indentado de un HTML
-  "bonito") se ignora para no insertar saltos de línea falsos.
+  (`<strong>`, `<em>`, `<u>`, `<s>`, `<code>`, `<a href>`, `<span style="color:...">`, `<img>`,
+  `<h1>`/`<h2>`, `<blockquote>`, `<ul>`/`<ol>`/`<li>`) y va aplicando los `Gtk.TextTag` correspondientes
+  (o creando anclajes `Gtk.TextChildAnchor` para las imágenes) mientras inserta el texto. El espacio en
+  blanco puramente estructural entre etiquetas (indentado de un HTML "bonito") se ignora para no insertar
+  saltos de línea falsos.
 
 El HTML que entra y sale de este editor es exactamente el que espera y devuelve la API de Blogger: no hay
 Markdown de por medio en ningún punto del flujo de guardado.
+
+## Subida de imágenes (Catbox)
+
+`catbox.py` sube imágenes directamente a `https://catbox.moe/user/api.php` mediante una petición `POST`
+`multipart/form-data` (`reqtype=fileupload`, `fileToUpload`, `User-Agent: Bloguero`), siguiendo el mismo
+modelo que Telegraph Writer:
+
+- Admite únicamente **JPG, JPEG, PNG y GIF**, hasta **200 MB**.
+- La subida se ejecuta en un hilo en segundo plano (`threading.Thread`) para no congelar la interfaz;
+  mientras dura, el botón de insertar imagen queda desactivado y se muestra «Subiendo imagen…».
+- Al completarse, se inserta `<img src="https://files.catbox.moe/...">` (sin el nombre local del archivo
+  en `alt`) en la posición del cursor, mostrando la miniatura con `Gtk.Picture` a partir del archivo local.
+- Las imágenes que ya venían en el HTML de Blogger se muestran como un marcador compacto (`Imagen: ...`)
+  sin descargarlas automáticamente desde servidores externos.
 
 ## Caché local y trabajo sin conexión
 
@@ -92,7 +108,8 @@ un `Gio.Menu` de dos entradas que activan acciones del grupo `win`: `preferences
 versión (`__version__`), el logotipo del tema (`bloguero`), la descripción, el enlace al repositorio, la
 autoría y el copyright. La licencia usa el tipo predefinido `Gtk.License.GPL_3_0` (GPL-3.0 o posterior, la misma que declara
 `pyproject.toml`), sin texto propio: GTK muestra su aviso estándar con un enlace al texto completo. La
-autoría se pasa como `"Nombre <correo>"` y GTK convierte el correo en un enlace. Los créditos de traducción
+autoría se pasa como `"Nombre <correo>"` y GTK convierte el correo en un enlace. También se añade una
+sección de créditos «Servicios de terceros» con Blogger (Google) y Catbox (subida de imágenes). Los créditos de traducción
 usan `translator_credits=_("translator-credits")`: es una cadena más del catálogo, y cada `po/<idioma>.po`
 pone en su `msgstr` a sus traductores, uno por línea (separados por `\n`) y con `<correo>` opcional. Si un
 idioma no la traduce (el español, que es el idioma de origen y no tiene catálogo), GTK oculta la sección.

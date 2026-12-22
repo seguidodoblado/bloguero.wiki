@@ -22,14 +22,15 @@ entrada cambió en otro sitio mientras la estabas editando. Bloguero:
 - Conserva los cambios sin guardar aunque cierres la aplicación o se corte la conexión.
 - Avisa si la entrada cambió en Blogger desde otro sitio antes de dejarte sobrescribirla.
 - Permite programar la publicación con fecha y hora, en vez de tener que estar presente para publicar.
-- Ofrece un editor enriquecido nativo en GTK (negrita, cursiva, listas, enlaces, color de texto…) sin
-  necesidad de escribir HTML a mano.
+- Ofrece un editor enriquecido nativo en GTK (negrita, cursiva, listas, enlaces, color de texto,
+  imágenes subidas a Catbox…) sin necesidad de escribir HTML a mano.
 
 ## Qué NO hace
 
 - No gestiona comentarios ni páginas estáticas de Blogger.
-- No sube imágenes: la API de Blogger no ofrece ningún endpoint para ello: solo se pueden enlazar
-  imágenes ya alojadas en otro sitio.
+- No aloja imágenes por sí mismo ni descarga automáticamente imágenes externas al abrir entradas: para
+  subir una imagen usa el servicio externo [Catbox](https://catbox.moe/), ya que la API de Blogger no
+  ofrece ningún endpoint para subirlas.
 - No tiene servidor propio ni comparte credenciales entre usuarios: cada persona necesita su propio
   proyecto de Google Cloud y su propio cliente OAuth (ver
   [Instalación y configuración](es-01-4-instalacion-configuracion)).
