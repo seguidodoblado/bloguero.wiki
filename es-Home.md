@@ -18,8 +18,9 @@ cuenta compartida, todo ocurre en tu equipo con tus propias credenciales.
 
 ## 🌟 Características principales
 
-- **Editor enriquecido (WYSIWYG)** nativo en GTK: negrita, cursiva, subrayado, tachado, títulos, listas,
-  cita, código, enlaces y color de texto — sin depender de WebKit ni de Markdown.
+- **Editor enriquecido (WYSIWYG)** nativo en GTK: negrita, cursiva, subrayado, tachado, títulos, listas
+  (con viñetas, numeradas y de tareas), cita, código, enlaces, color de texto e **imágenes** (subidas a
+  Catbox, con tamaño, alineación y pie de foto ajustables) — sin depender de WebKit ni de Markdown.
 - **Programación de publicación**: elige fecha y hora; Blogger publica la entrada él mismo al llegar el
   momento.
 - **Caché local y trabajo sin conexión**, con detección de conflictos si la entrada cambió en otro sitio.
@@ -80,4 +81,4 @@ repositorio.
 
 ---
 
-**Última actualización**: 2026-12-05
+**Última actualización**: 2026-12-22

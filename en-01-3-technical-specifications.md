@@ -55,6 +55,16 @@ same model as Telegraph Writer:
   inserted at the cursor, showing a thumbnail with `Gtk.Picture` loaded from the local file.
 - Images already present in Blogger's HTML are shown as a compact placeholder (`Image: ...`) without
   automatically downloading them from external servers.
+- `imagecache.py` saves a reduced copy (longest side 1024 px, PNG) of each uploaded image in
+  `~/.cache/bloguero/images/<hash of the URL>.png`, indexed by the Catbox URL. When an entry is reopened,
+  that copy is used as the thumbnail without touching the network; only images without a local copy (for
+  example, ones already in the entry from Blogger) show the placeholder.
+- Clicking an inserted image opens a popover (reused across images) to adjust its size (Small 320 px,
+  Large 640 px — the default for a new image —, Extra large 1024 px, or Original, unresized), alignment
+  (left/center/right, emitted as `float` in the output HTML so the text wraps around it on the blog, not
+  in the editor) and a caption (serialized as the `tr-caption-container` table Blogger uses) and alt
+  text. The popover is anchored to the `Gtk.TextView`, not the image, and the click position (not the
+  whole `Gtk.TextChildAnchor` area) decides whether the image menu opens or the cursor is placed.
 
 ## Local cache and offline work
 

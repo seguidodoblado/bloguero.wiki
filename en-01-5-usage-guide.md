@@ -31,6 +31,11 @@ cursor as an `<img>` tag with an immediate local preview. Keep in mind that uplo
 an external service and subject to its terms of use; when opening an entry that already contains external
 images, a compact placeholder is shown without downloading them automatically.
 
+Click any already-inserted image to open its settings: size (Small, Large, Extra large or Original),
+alignment (Left, Center or Right — the image gets text wrapped around it on the blog, though not in the
+editor), caption and alt text. Each uploaded image's preview is saved in the local cache, so it still
+shows when you reopen the entry offline.
+
 ## Editing an existing entry
 
 Select it from the list: the editor fills in with its content. Changes are saved locally instantly as

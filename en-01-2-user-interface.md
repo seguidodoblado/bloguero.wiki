@@ -40,15 +40,20 @@ Below that, the window is split into two panes:
   |---|---|
   | Bold / Italic / Underline / Strikethrough | Applies the format to the selected text |
   | H | Cycles the current line's heading between H1, H2 and normal text |
-  | Bulleted list / Numbered list | Turns the selected lines into a list |
+  | Bulleted list / Numbered list / Task list | Turns the selected lines into a list; in a task list each item has a check box (☐/☑) you tick with a click |
   | Quote | Applies quote indentation to the selected lines |
-  | `<>` | Marks the selected text as code |
+  | `<>` (terminal icon) | Marks the selected text as code |
   | Link | Opens a box for the URL and applies it to the selected text |
   | Text color | Opens the system's color picker |
   | Insert image | Uploads an image (JPG, JPEG, PNG or GIF, up to 200 MB) to Catbox and inserts `<img>` at the cursor with a local preview |
 
   While no entry is selected and no text has been typed, the body shows the app's icon centered, as an
   empty-state placeholder.
+
+  Clicking an already-inserted image opens a popover with its size (Small, Large, Extra large or
+  Original), its alignment (Left, Center or Right, as icon buttons), a caption field and an alt-text
+  field; changes apply instantly. Each uploaded image's preview is kept in the local cache, so it still
+  shows when you reopen the entry offline.
 
 - **Action buttons**: *New entry*, *Save draft*, *Publish* (or *Schedule*, *Revert to draft* if the entry
   is already published or scheduled) and *Delete* (always asks for confirmation).

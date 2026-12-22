@@ -17,8 +17,9 @@ on your machine with your own credentials.
 
 ## 🌟 Key features
 
-- **Rich editor (WYSIWYG)** native in GTK: bold, italic, underline, strikethrough, headings, lists,
-  quote, code, links and text color — no WebKit or Markdown involved.
+- **Rich editor (WYSIWYG)** native in GTK: bold, italic, underline, strikethrough, headings, lists
+  (bulleted, numbered and task lists), quote, code, links, text color and **images** (uploaded to Catbox,
+  with adjustable size, alignment and caption) — no WebKit or Markdown involved.
 - **Scheduled publication**: pick a date and time; Blogger publishes the entry itself once it arrives.
 - **Local cache and offline work**, with conflict detection if the entry changed elsewhere.
 - **Status filters** (published / drafts / scheduled) and a blog selector if you have more than one.
@@ -78,4 +79,4 @@ See [Version History](en-01-9-version-history) or the repository's full `CHANGEL
 
 ---
 
-**Last updated**: 2026-12-05
+**Last updated**: 2026-12-22

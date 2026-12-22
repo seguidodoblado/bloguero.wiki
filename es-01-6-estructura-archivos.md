@@ -6,6 +6,7 @@
 - **Refresh token**: libsecret (Secret Service), vía `keyring` — nunca en disco en claro.
 - **Preferencias** (idioma y tema): `~/.config/bloguero/settings.json`.
 - **Caché**: `~/.cache/bloguero/bloguero.db` (SQLite; blogs, entradas, estado `dirty`).
+- **Vistas previas de imágenes**: `~/.cache/bloguero/images/` (una copia PNG reducida de cada imagen subida a Catbox, indexada por el hash de su URL).
 - **Registro de errores**: `~/.cache/bloguero/bloguero.log` (rotado, 200 KB; solo el tipo de error y su traza, sin el contenido de las entradas ni credenciales).
 
 ## Código fuente (repositorio)
@@ -17,6 +18,7 @@ src/bloguero/
 ├── auth.py              # OAuth de escritorio (loopback) + libsecret
 ├── api.py                # BloggerClient: cliente de la Blogger API v3
 ├── catbox.py             # Subida de imágenes a Catbox (JPG, JPEG, PNG, GIF; hasta 200 MB)
+├── imagecache.py          # Vista previa local reducida de cada imagen subida, indexada por su URL de Catbox
 ├── models.py              # Blog, Post
 ├── store.py                # Caché SQLite (blogs, posts, dirty, mark_dirty, prune_posts)
 ├── logsetup.py              # Registro de errores en ~/.cache/bloguero/bloguero.log
@@ -41,7 +43,7 @@ src/bloguero/
 ## Pruebas y calidad
 
 ```
-tests/                 # pytest: cliente de la API, Catbox, conversión, i18n, método de entrada, registro de errores, editor enriquecido, ajustes, caché, tema y pantalla de arranque
+tests/                 # pytest: cliente de la API, Catbox, caché de imágenes, conversión, i18n, método de entrada, registro de errores, editor enriquecido, ajustes, caché, tema y pantalla de arranque
 ├── test_gui.py        # lanza las pruebas de la interfaz en un proceso aislado
 └── gui/               # conftest.py (andamiaje), fakes.py (Blogger y llavero simulados) y test_flows.py
 pyproject.toml         # dependencias, pytest (pythonpath=src) y ruff (línea de 100, Python 3.11)

@@ -40,15 +40,21 @@ Debajo, la ventana está dividida en dos paneles:
   |---|---|
   | Negrita / Cursiva / Subrayado / Tachado | Aplica el formato al texto seleccionado |
   | H | Alterna el título de la línea entre H1, H2 y texto normal |
-  | Lista con viñetas / Lista numerada | Convierte las líneas seleccionadas en lista |
+  | Lista con viñetas / Lista numerada / Lista de tareas | Convierte las líneas seleccionadas en lista; en la de tareas cada elemento lleva una casilla (☐/☑) que se marca con un clic |
   | Cita | Aplica sangría de cita a las líneas seleccionadas |
-  | `<>` | Marca el texto seleccionado como código |
+  | `<>` (icono de terminal) | Marca el texto seleccionado como código |
   | Enlace | Abre un cuadro para la URL y la aplica al texto seleccionado |
   | Color de texto | Abre el selector de color del sistema |
   | Insertar imagen | Sube una imagen (JPG, JPEG, PNG o GIF, hasta 200 MB) a Catbox e inserta `<img>` en el cursor con vista previa local |
 
   Mientras no hay ninguna entrada seleccionada ni texto escrito, el cuerpo muestra el icono de la
   aplicación centrado, a modo de estado vacío.
+
+  Al hacer clic en una imagen ya insertada se abre un popover con su tamaño (Pequeña, Grande, Extra
+  grande u Original), su alineación (Izquierda, Centro o Derecha, con botones de icono), un campo de
+  pie de foto y otro de texto alternativo; los cambios se aplican al momento. La vista previa de cada
+  imagen subida se conserva en la caché local, así que sigue viéndose al reabrir la entrada sin
+  conexión.
 
 - **Botones de acción**: *Nueva entrada*, *Guardar borrador*, *Publicar* (o *Programar*, *Volver a
   borrador* si la entrada ya está publicada o programada) y *Borrar* (pide confirmación siempre).

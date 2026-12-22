@@ -56,9 +56,15 @@ version, if the session uses `GTK_IM_MODULE=ibus`, Bloguero uses GTK's built-in 
 composes dead keys correctly. Trade-off: inside Bloguero, IBus engines that compose characters
 (Japanese, Chinese, Korean…) do not work.
 
+## Image upload fails
+
+The insert-image button shows the exact reason: an unsupported format (only JPG, JPEG, PNG or GIF), a
+file over 200 MB, a failure reading the local file, or a connection/response failure from
+[Catbox](https://catbox.moe/) (an external service outside Bloguero's control). Either way, the entry is
+left unchanged: you can retry.
+
 ## Other known limitations
 
-- Images can't be uploaded: the Blogger API offers no endpoint for that.
 - There's no comment or static-page management for Blogger.
 - The rich editor's link action asks for the URL in a separate box; there's no autocomplete or
   validation that the URL actually exists.

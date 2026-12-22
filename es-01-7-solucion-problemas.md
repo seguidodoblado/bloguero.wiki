@@ -56,9 +56,15 @@ versión, si la sesión usa `GTK_IM_MODULE=ibus`, Bloguero usa el método de ent
 compone bien las teclas muertas. Contrapartida: dentro de Bloguero no funcionan los motores de IBus que
 componen caracteres (japonés, chino, coreano…).
 
+## Error al subir una imagen
+
+El botón de insertar imagen muestra el motivo exacto: formato no admitido (solo JPG, JPEG, PNG o GIF),
+tamaño superior a 200 MB, fallo al leer el archivo local o fallo de conexión/respuesta de
+[Catbox](https://catbox.moe/) (servicio externo, fuera del control de Bloguero). En cualquier caso, la
+entrada no se modifica: puedes reintentarlo.
+
 ## Otras limitaciones conocidas
 
-- No se pueden subir imágenes: la API de Blogger no ofrece ningún endpoint para ello.
 - No hay gestión de comentarios ni de páginas estáticas de Blogger.
 - El enlace del editor enriquecido pide la URL en un cuadro aparte; no hay autocompletado ni validación
   de que la URL exista.

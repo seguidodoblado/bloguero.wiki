@@ -58,6 +58,17 @@ modelo que Telegraph Writer:
   en `alt`) en la posición del cursor, mostrando la miniatura con `Gtk.Picture` a partir del archivo local.
 - Las imágenes que ya venían en el HTML de Blogger se muestran como un marcador compacto (`Imagen: ...`)
   sin descargarlas automáticamente desde servidores externos.
+- `imagecache.py` guarda una copia reducida (lado mayor 1024 px, PNG) de cada imagen subida en
+  `~/.cache/bloguero/images/<hash de la URL>.png`, indexada por la URL de Catbox. Al reabrir una entrada,
+  esa copia se usa como miniatura sin tocar la red; solo las imágenes sin copia local (por ejemplo, las
+  que ya traía la entrada desde Blogger) muestran el marcador.
+- Al hacer clic en una imagen insertada se abre un popover (reutilizable entre imágenes) para ajustar su
+  tamaño (Pequeña 320 px, Grande 640 px —la del tamaño por defecto—, Extra grande 1024 px u Original, sin
+  redimensionar), alineación (izquierda/centro/derecha, con `float` en el HTML de salida para que el
+  texto la rodee en el blog, no en el editor) y un pie de foto (se serializa como la tabla
+  `tr-caption-container` que usa Blogger) y texto alternativo (`alt`). El popover cuelga del `Gtk.TextView`,
+  no de la imagen, y la posición del clic (no el área completa del `Gtk.TextChildAnchor`) decide si se abre
+  el menú de la imagen o se coloca el cursor.
 
 ## Caché local y trabajo sin conexión
 

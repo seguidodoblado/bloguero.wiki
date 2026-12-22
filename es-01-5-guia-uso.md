@@ -33,6 +33,11 @@ etiqueta `<img>` con vista previa local inmediata. Ten en cuenta que las imágen
 en un servicio externo y sujetas a sus condiciones de uso; si abres una entrada que ya contenía imágenes
 externas, se muestra un marcador compacto sin descargarlas automáticamente.
 
+Haz clic en cualquier imagen ya insertada para abrir sus ajustes: tamaño (Pequeña, Grande, Extra grande u
+Original), alineación (Izquierda, Centro o Derecha —la imagen queda rodeada de texto en el blog, aunque no
+en el editor—), pie de foto y texto alternativo. La vista previa de cada imagen subida se guarda en la
+caché local, así que se sigue viendo al reabrir la entrada sin conexión.
+
 ## Editar una entrada existente
 
 Selecciónala en la lista: el editor se rellena con su contenido. Los cambios se guardan localmente al
